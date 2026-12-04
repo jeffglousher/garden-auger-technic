@@ -1,0 +1,8 @@
+.build/
+target/
+*.gcode
+*.gcode.3mf
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -41,3 +41,5 @@ The two-plate projects print both housing halves together. The second plate hold
 We modeled the assembly in [Limo CAD](https://github.com/limo-cad/Limo-CAD), exported the parts and prepared the plates in Bambu Studio. The print projects use three walls and gyroid infill, with extra infill around the fasteners and along the drive.
 
 [Editable flight](cad/auger-flight.limo) · [Design and print workflow](docs/workflow.md)
+
+For another Limo CAD print project, start with the [reusable repository template](templates/limo-print-project/README.md).

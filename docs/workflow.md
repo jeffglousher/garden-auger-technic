@@ -6,7 +6,7 @@ Open `garden-auger.limo` in [Limo CAD](https://github.com/limo-cad/Limo-CAD) and
 
 The `.limo` model owns fitted solid geometry and the two named lettering sketches. `print/garden-auger.3mf` contains the saved printer, materials, support settings, two-plate placement, ten reinforcement regions and two color-only lettering masks. STLs preserve only the five solid part meshes.
 
-For an auger geometry change, fuse the shaft and flight in a CAD export copy, then replace the auger STL and matching mesh in both full projects. Rebuild the modifiers and slice both variants. To refresh the [auger-only plate](../print/auger-only.3mf), bring over the same normal mesh and the rebuilt auger reinforcement, retain its standalone placement and slice it separately.
+For an auger geometry change, fuse the shaft and flight in a CAD export copy. Replace the auger STL and its mesh in both full projects and the [auger-only plate](../print/auger-only.3mf). Rebuild the full projects, bring the rebuilt auger reinforcement into the auger-only plate, and slice that plate separately using its own placement.
 
 The model also saves **Exploded assembly**, **Inside the housing**, **Lower housing labels** and **Upper housing labels** views. Limo resolves their component offsets and cameras without changing the mechanical assembly. The gallery uses those native meshes and resolved poses; the turntable, rotating-drive explosion GIFs and part callouts are rendered and encoded externally. They illustrate the parts rather than defining an assembly motion constraint. Plate previews and time/material estimates come directly from the saved Bambu project. Asset hashes and source details are recorded in [validation.json](validation.json).
 
@@ -28,7 +28,7 @@ cargo xtask coupons --slicer "C:/Program Files/Bambu Studio/bambu-studio.exe"
 cargo xtask lettering-coupons --slicer "C:/Program Files/Bambu Studio/bambu-studio.exe"
 ```
 
-`build-print` defaults to replacing `print/garden-auger.3mf` only after a successful rebuild. Use `--output` to keep a separate candidate. Slicing is local and sends no printer commands. It preserves the five normal-part mesh files, replaces the ten reinforcement regions, rebuilds the two lettering masks from the current CAD sketches, and removes cached slice data. A failed native slice leaves the destination untouched and keeps the temporary evidence for inspection.
+`build-print` defaults to replacing `print/garden-auger.3mf` after a successful rebuild. With `--single-color-lettering`, the default output is `print/garden-auger-single-color.3mf`. Use `--output` to keep a separate candidate. Comparisons made with `--no-reinforcement` require an explicit output. The rebuild preserves the five normal meshes, regenerates the modifiers and lettering, and clears cached slice data. Keep normal 3MF components at identity and place them through their build items. A failed native slice keeps the previous output and temporary evidence for inspection.
 
 The model uses the current Limo CAD project identity. Validation checks that identity, and print rebuilds set the printer job title to **Garden auger**.
 
@@ -38,7 +38,7 @@ The rebuild preserves namespaced component paths and UUIDs, including files with
 
 After a material or slicing change, `gallery --plates-only` refreshes just `print-plates.png` from the current project's native previews and estimates. It starts no CAD process and writes a separate `plate-manifest.json` in the evidence directory.
 
-`lengthen-auger` regenerates the extended flight as native per-turn lofts, preserves the rear drive geometry, and exports a candidate under `.build/long-auger`. Its optional `--install` replaces the model, auger STL and auger mesh in both print projects after native checks; rerun both `build-print` commands with `--slicer` afterwards. The auger stays 240 mm overall. Its 25-degree plate placement clears the saved second-nozzle X limit and leaves the rear objects clear of the gantry rod.
+`lengthen-auger` regenerates the flight as native per-turn lofts and exports a candidate under `.build/long-auger`. Its optional `--install` installs the 240 mm version in the CAD source, STL and all three print projects, clearing old slice data. The auger-only plate keeps its own angle and placement. Follow the rebuild and slicing steps above before publishing.
 
 The [editable flight source](../cad/auger-flight.limo) contains the native lofts and named upper/lower flat cuts. Construction sketches are hidden when opened. The complete assembly keeps an embedded STEP copy for faster replay; exporting an edited flight back into that import is a separate step. `lengthen-auger --install` regenerates both files from the Rust dimensions, replacing hand edits to the generated flight source.
 
@@ -46,7 +46,7 @@ The print placement tilts the auger just under half a degree along its axis to l
 
 `print/materials.json` defines the part assignments and support policy. `build-print` replaces inherited object and normal-volume material overrides, checks the saved filament types and exact preset IDs, and verifies the material of every parsed native extrusion path by object and support role. Both plate maps use manual nozzle assignment, with filament 5 on the auxiliary nozzle. The checks also require a complete filament variant index and the interface's native 210°C temperature wait. Filament 5 uses the installed Bambu Support for PLA/PETG profile, with zero top gap and interface spacing. This follows [Bambu's guidance for dedicated support material](https://csm.bblcdn.com/hub/4668d0ca43994ff3bff4b37f1a65c2e7.pdf). Bambu classifies this dedicated support profile as PLA internally; its GFS05 ID and support flag distinguish it from the ring's ordinary PLA Basic.
 
-`cargo xtask review-supports --slice PATH_TO_NATIVE_SLICE_DIRECTORY` checks every input mesh, placement and settings against the selected print project, the input/output archive hash pair saved during slicing, and the G-code inside that native archive. It then draws the actual first-layer footprints and interface paths under each flat. Mixed folders and older evidence without the paired hashes require a fresh `build-print --slicer` run. `--project` selects a separate trial. Its 0.2 mm samples and nominal bead widths check programmed coverage, not physical bonding or stability.
+`cargo xtask review-supports --slice PATH_TO_NATIVE_SLICE_DIRECTORY` checks the input hashes, placement, settings and G-code from a native two-plate slice. It draws the first-layer paths and samples interface coverage at the flight flats on plate 2. Use `--project` for another two-plate candidate with that same layout. The auger-only journal and drive-end counts in [validation.json](validation.json) came from a separate check of the standalone slice.
 
 The same audit writes `structure-layer.svg`: actual paths through a middle print layer, with walls/skins, bulk infill and infill within the active auger reinforcement zones shown separately. It reads the saved object's named modifiers, so a trial with reinforcement removed does not get labeled as reinforced.
 
