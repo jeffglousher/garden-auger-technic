@@ -1,6 +1,20 @@
 //! Small editable XML tree. Qualified names and namespace declarations survive roundtrips.
-use anyhow::{Context, Result};
+use anyhow::{Context, Result, ensure};
 use std::collections::BTreeMap;
+
+pub(crate) const IDENTITY_TRANSFORM: [f64; 12] = [1., 0., 0., 0., 1., 0., 0., 0., 1., 0., 0., 0.];
+
+pub(crate) fn transform(value: &str) -> Result<[f64; 12]> {
+    let values: Vec<f64> = value
+        .split_whitespace()
+        .map(str::parse)
+        .collect::<std::result::Result<_, _>>()?;
+    ensure!(
+        values.len() == 12 && values.iter().all(|value| value.is_finite()),
+        "Expected 12 finite values in 3MF transform"
+    );
+    Ok(values.try_into().unwrap())
+}
 
 #[derive(Clone, Debug)]
 pub struct Node {

@@ -45,10 +45,10 @@ pub struct Options {
     /// Revalidate a completed native slice whose saved input exactly matches this rebuild.
     #[arg(long, conflicts_with = "slicer")]
     pub reuse_slice: Option<PathBuf>,
-    /// Slice the same parts with only the global strength settings for comparison.
-    #[arg(long)]
+    /// Slice the same parts with only the global strength settings. Requires --output.
+    #[arg(long, requires = "output")]
     pub no_reinforcement: bool,
-    /// Preserve flush lettering in one PETG color through its surface texture.
+    /// Use textured lettering and default to the single-color print project.
     #[arg(long)]
     pub single_color_lettering: bool,
     #[arg(long, default_value = ".build/print")]
@@ -171,15 +171,16 @@ pub fn build(mut entries: Entries, spec: &Spec) -> Result<Entries> {
         obj.children.retain(|n| {
             !n.is("part") || !n.attrs.get("subtype").is_some_and(|s| s == "modifier_part")
         });
-        ensure!(
-            components
-                .children
-                .iter()
-                .filter(|n| n.is("component"))
-                .count()
-                == 1,
-            "Expected one normal component"
-        );
+        let mut remaining = components.children.iter().filter(|n| n.is("component"));
+        let component = remaining.next().context("Expected one normal component")?;
+        ensure!(remaining.next().is_none(), "Expected one normal component");
+        // Modifier meshes are built in the same coordinates as the normal mesh.
+        if let Some(transform) = component.attrs.get("transform") {
+            ensure!(
+                xml::transform(transform)? == xml::IDENTITY_TRANSFORM,
+                "Normal component must use an identity transform. Place the part with its build item instead."
+            );
+        }
         let normal_parts: Vec<_> = obj
             .children
             .iter_mut()
@@ -536,7 +537,23 @@ pub(super) fn invalidate(entries: &mut Entries) -> Result<()> {
     Ok(())
 }
 
+fn output_path(root: &Path, options: &Options) -> Result<PathBuf> {
+    if let Some(path) = &options.output {
+        return Ok(path.clone());
+    }
+    ensure!(
+        !options.no_reinforcement,
+        "--no-reinforcement requires --output"
+    );
+    Ok(root.join(if options.single_color_lettering {
+        "print/garden-auger-single-color.3mf"
+    } else {
+        "print/garden-auger.3mf"
+    }))
+}
+
 pub fn run(root: &Path, options: &Options) -> Result<()> {
+    let output = output_path(root, options)?;
     let mut spec = load_spec(root)?;
     if options.single_color_lettering {
         for paint in &mut spec.paint {
@@ -548,10 +565,6 @@ pub fn run(root: &Path, options: &Options) -> Result<()> {
     }
     let source = options
         .source
-        .clone()
-        .unwrap_or_else(|| root.join("print/garden-auger.3mf"));
-    let output = options
-        .output
         .clone()
         .unwrap_or_else(|| root.join("print/garden-auger.3mf"));
     let mut entries = build(archive::read(&source)?, &spec)?;
@@ -1027,6 +1040,55 @@ mod tests {
         triangles.children.remove(first);
         source.insert(path.into(), xml::encode(&model));
         assert!(build(source, &spec()).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn rebuild_rejects_a_translated_normal_component() -> Result<()> {
+        let mut source = archive::read(&crate::root().join("print/garden-auger.3mf"))?;
+        let mut model = xml::parse(&source[MODEL])?;
+        let component = model
+            .child_mut("resources")?
+            .child_mut("object")?
+            .child_mut("components")?
+            .child_mut("component")?;
+        component
+            .attrs
+            .insert("transform".into(), "1 0 0 0 1 0 0 0 1 0 0 0.6".into());
+        source.insert(MODEL.into(), xml::encode(&model));
+        let error = build(source, &spec()).unwrap_err();
+        assert!(error.to_string().contains("identity transform"));
+        Ok(())
+    }
+
+    #[test]
+    fn rebuild_outputs_keep_print_variants_separate() -> Result<()> {
+        let root = Path::new("project");
+        let mut options = Options {
+            source: None,
+            output: None,
+            slicer: None,
+            reuse_slice: None,
+            no_reinforcement: false,
+            single_color_lettering: false,
+            evidence: PathBuf::new(),
+        };
+        assert_eq!(
+            output_path(root, &options)?,
+            root.join("print/garden-auger.3mf")
+        );
+        options.single_color_lettering = true;
+        assert_eq!(
+            output_path(root, &options)?,
+            root.join("print/garden-auger-single-color.3mf")
+        );
+        options.no_reinforcement = true;
+        assert!(output_path(root, &options).is_err());
+        options.output = Some(root.join(".build/baseline.3mf"));
+        assert_eq!(
+            output_path(root, &options)?,
+            root.join(".build/baseline.3mf")
+        );
         Ok(())
     }
 

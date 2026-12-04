@@ -17,7 +17,7 @@ pub struct Options {
     pub executable: Option<PathBuf>,
     #[arg(long, default_value = ".build/long-auger")]
     pub evidence: PathBuf,
-    /// Replace the model, auger STL and both print-project meshes after native validation.
+    /// Replace the model, auger STL and all three print-project meshes after native validation.
     #[arg(long)]
     pub install: bool,
 }
@@ -36,6 +36,12 @@ const PILOT_FACE_RADIUS: f64 = 3.4;
 const PILOT_BEVEL_LENGTH: f64 = 9.;
 const PILOT_BLEND_LENGTH: f64 = 17.2;
 const PILOT_BEVELS: [&str; 2] = ["Upper pilot bevel", "Lower pilot bevel"];
+const STANDALONE_PROJECT: &str = "print/auger-only.3mf";
+const PRINT_PROJECTS: [&str; 3] = [
+    "print/garden-auger.3mf",
+    "print/garden-auger-single-color.3mf",
+    STANDALONE_PROJECT,
+];
 
 fn flight_start(length: f64) -> f64 {
     -(length - OLD_LENGTH) - 0.9
@@ -87,36 +93,45 @@ fn print_transform(mesh: &xml::Node) -> Result<String> {
     let angle = 25_f64.to_radians();
     let (s, c) = angle.sin_cos();
     let (sn, cs) = flight_slope(240.).atan().sin_cos();
-    let min = mesh
+    place_on_bed(
+        mesh,
+        [
+            s,
+            c,
+            0.,
+            -c * cs,
+            s * cs,
+            sn,
+            c * sn,
+            -s * sn,
+            cs,
+            445.45,
+            181.,
+            0.,
+        ],
+    )
+}
+
+fn place_on_bed(mesh: &xml::Node, mut transform: [f64; 12]) -> Result<String> {
+    let vertices = mesh
         .children
         .iter()
         .find(|n| n.is("vertices"))
-        .context("Missing vertices")?
-        .children
+        .context("Missing vertices")?;
+    let mut floor = f64::INFINITY;
+    for vertex in vertices.children.iter().filter(|node| node.is("vertex")) {
+        let x = vertex.attr("x")?.parse::<f64>()?;
+        let y = vertex.attr("y")?.parse::<f64>()?;
+        let z = vertex.attr("z")?.parse::<f64>()?;
+        floor = floor.min(transform[2] * x + transform[5] * y + transform[8] * z);
+    }
+    ensure!(floor.is_finite(), "Invalid mesh floor");
+    transform[11] = -floor;
+    Ok(transform
         .iter()
-        .filter(|n| n.is("vertex"))
-        .map(|p| Ok(sn * p.attr("y")?.parse::<f64>()? + cs * p.attr("z")?.parse::<f64>()?))
-        .collect::<Result<Vec<f64>>>()?
-        .into_iter()
-        .fold(f64::INFINITY, f64::min);
-    Ok([
-        s,
-        c,
-        0.,
-        -c * cs,
-        s * cs,
-        sn,
-        c * sn,
-        -s * sn,
-        cs,
-        445.45,
-        181.,
-        -min,
-    ]
-    .iter()
-    .map(f64::to_string)
-    .collect::<Vec<_>>()
-    .join(" "))
+        .map(f64::to_string)
+        .collect::<Vec<_>>()
+        .join(" "))
 }
 
 fn binary_stl(mesh: &xml::Node) -> Result<Vec<u8>> {
@@ -218,22 +233,17 @@ fn install(root: &Path, out: &Path) -> Result<()> {
         .count();
     let backup = out.join("before");
     fs::create_dir_all(&backup)?;
-    for path in [
-        "garden-auger.limo",
-        "print/parts/auger.stl",
-        "print/garden-auger.3mf",
-        "print/garden-auger-single-color.3mf",
-    ] {
+    for path in ["garden-auger.limo", "print/parts/auger.stl"]
+        .into_iter()
+        .chain(PRINT_PROJECTS)
+    {
         let saved = backup.join(path);
         if !saved.exists() {
             fs::create_dir_all(saved.parent().unwrap())?;
             fs::copy(root.join(path), saved)?;
         }
     }
-    for path in [
-        "print/garden-auger.3mf",
-        "print/garden-auger-single-color.3mf",
-    ] {
+    for path in PRINT_PROJECTS {
         let mut entries = archive::read(&root.join(path))?;
         let mut part = xml::parse(archive::required(&entries, "3D/Objects/object_3.model")?)?;
         *part
@@ -278,20 +288,25 @@ fn install(root: &Path, out: &Path) -> Result<()> {
             .iter_mut()
             .find(|n| n.is("item") && n.attrs.get("objectid").is_some_and(|id| id == "8"))
             .context("Auger build item missing")?;
-        item.attrs
-            .insert("transform".into(), print_transform(&mesh)?);
-        // Plate 2 starts at X307.2 in Bambu's saved 1.2-bed-spacing coordinates.
-        // A 25-degree angle clears the second nozzle's X20.5 limit and the gantry rod.
-        let bushing = model
-            .child_mut("build")?
-            .children
-            .iter_mut()
-            .find(|n| n.is("item") && n.attrs.get("objectid").is_some_and(|id| id == "10"))
-            .context("Bushing build item missing")?;
-        bushing.attrs.insert(
-            "transform".into(),
-            "1 0 0 0 0 -1 0 1 0 484.194716094 41.9894338304 4.9".into(),
-        );
+        let placement = if path == STANDALONE_PROJECT {
+            place_on_bed(&mesh, xml::transform(item.attr("transform")?)?)?
+        } else {
+            print_transform(&mesh)?
+        };
+        item.attrs.insert("transform".into(), placement);
+        if path != STANDALONE_PROJECT {
+            // Plate 2 starts at X307.2 in Bambu's saved 1.2-bed-spacing coordinates.
+            let bushing = model
+                .child_mut("build")?
+                .children
+                .iter_mut()
+                .find(|n| n.is("item") && n.attrs.get("objectid").is_some_and(|id| id == "10"))
+                .context("Bushing build item missing")?;
+            bushing.attrs.insert(
+                "transform".into(),
+                "1 0 0 0 0 -1 0 1 0 484.194716094 41.9894338304 4.9".into(),
+            );
+        }
         entries.insert("3D/3dmodel.model".into(), xml::encode(&model));
         // Geometry is new; an interrupted workflow must not display prior slice estimates.
         crate::print::invalidate(&mut entries)?;
@@ -306,8 +321,11 @@ fn install(root: &Path, out: &Path) -> Result<()> {
         root.join("cad/auger-flight.limo"),
     )?;
     fs::copy(out.join("auger.stl"), root.join("print/parts/auger.stl"))?;
-    for file in ["garden-auger.3mf", "garden-auger-single-color.3mf"] {
-        fs::copy(out.join(file), root.join("print").join(file))?;
+    for path in PRINT_PROJECTS {
+        fs::copy(
+            out.join(Path::new(path).file_name().unwrap()),
+            root.join(path),
+        )?;
     }
     Ok(())
 }
@@ -848,11 +866,20 @@ mod tests {
                 !mesh.contains([0., near_tip, sign * 1.8]),
                 "Pilot bevel missing"
             );
+            let backing_height = if sign < 0. { 4.9 } else { 5.2 };
             ensure!(
-                mesh.contains([0., near_tip + 8., sign * 5.2]),
+                mesh.contains([0., near_tip + 8., sign * backing_height]),
                 "Pilot bevel lacks backing"
             );
+            ensure!(
+                mesh.contains([0., 125., sign * 13.35]) && !mesh.contains([0., 125., sign * 13.45]),
+                "Missing paired drive-journal flat"
+            );
         }
+        ensure!(
+            !mesh.contains([0., near_tip + 8., -5.1]),
+            "Missing underside flat at the chisel transition"
+        );
         // Probe the actual fused manufacturing mesh, away from the flats. A thin
         // flight or a filled-in channel fails independently of the profile constants.
         for turn in -4..=3 {
@@ -919,6 +946,73 @@ mod tests {
         );
         Ok(())
     }
+
+    #[test]
+    fn install_updates_all_auger_meshes_and_preserves_standalone_placement() -> Result<()> {
+        let root = crate::root();
+        let checkout = tempfile::tempdir()?;
+        let out = tempfile::tempdir()?;
+        let part_path = "3D/Objects/object_3.model";
+        let standalone = archive::read(&root.join(STANDALONE_PROJECT))?;
+        let placement = |entries: &archive::Entries| -> Result<[f64; 12]> {
+            let mut model = xml::parse(&entries["3D/3dmodel.model"])?;
+            let item = model.child_mut("build")?.child_mut("item")?;
+            xml::transform(item.attr("transform")?)
+        };
+        let old_placement = placement(&standalone)?;
+        let mut native = xml::parse(&standalone[part_path])?;
+        let vertices = native
+            .child_mut("resources")?
+            .child_mut("object")?
+            .child_mut("mesh")?
+            .child_mut("vertices")?;
+        for vertex in vertices
+            .children
+            .iter_mut()
+            .filter(|node| node.is("vertex"))
+        {
+            let x = vertex.attr("x")?.parse::<f64>()? * 0.99;
+            let y = vertex.attr("y")?.parse::<f64>()? + 19.5;
+            vertex.attrs.insert("x".into(), x.to_string());
+            vertex.attrs.insert("y".into(), y.to_string());
+        }
+        archive::write(
+            &out.path().join("auger-native.3mf"),
+            &archive::Entries::from([("3D/3dmodel.model".into(), xml::encode(&native))]),
+        )?;
+        for name in ["candidate.limo", "flight-source.limo"] {
+            fs::write(out.path().join(name), b"test model")?;
+        }
+        for path in ["garden-auger.limo", "print/parts/auger.stl"]
+            .into_iter()
+            .chain(PRINT_PROJECTS)
+        {
+            let saved = checkout.path().join(path);
+            fs::create_dir_all(saved.parent().unwrap())?;
+            fs::copy(root.join(path), saved)?;
+        }
+        for path in PRINT_PROJECTS {
+            let entries = archive::read(&root.join(path))?;
+            assert_eq!(
+                archive::sha(&entries[part_path]),
+                archive::sha(&standalone[part_path]),
+                "{path} has a different published auger mesh"
+            );
+        }
+        install(checkout.path(), out.path())?;
+        let updated = archive::read(&checkout.path().join(STANDALONE_PROJECT))?;
+        assert_ne!(updated[part_path], standalone[part_path]);
+        assert_eq!(placement(&updated)?[..11], old_placement[..11]);
+        for path in PRINT_PROJECTS {
+            let entries = archive::read(&checkout.path().join(path))?;
+            assert_eq!(entries[part_path], updated[part_path]);
+            assert!(!entries.contains_key("Metadata/plate_1.png"));
+            let slice_info = xml::parse(&entries["Metadata/slice_info.config"])?;
+            assert!(slice_info.children.iter().all(|node| node.is("header")));
+        }
+        Ok(())
+    }
+
     #[test]
     fn extension_preserves_rear_interfaces_and_other_parts() -> Result<()> {
         let entries = archive::read(&crate::root().join("garden-auger.limo"))?;

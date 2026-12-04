@@ -11,10 +11,10 @@ use std::{
 
 #[derive(Args)]
 pub struct Options {
-    /// Directory from a successful build-print --slicer run.
+    /// Directory from a successful two-plate build-print --slicer run.
     #[arg(long)]
     pub slice: PathBuf,
-    /// Defaults to the published contrasting-color project; accepts a separate trial.
+    /// Alternative two-plate project with the auger on plate 2.
     #[arg(long)]
     pub project: Option<PathBuf>,
     #[arg(long, default_value = ".build/long-auger/support-review")]
@@ -289,6 +289,24 @@ pub fn run(root: &Path, options: &Options) -> Result<()> {
         .clone()
         .unwrap_or_else(|| root.join("print/garden-auger.3mf"));
     let current = archive::read(&project)?;
+    let config = xml::parse(archive::required(
+        &current,
+        "Metadata/model_settings.config",
+    )?)?;
+    ensure!(
+        config.children.iter().any(|node| {
+            node.is("plate")
+                && node.metadata().get("plater_id").is_some_and(|id| id == "2")
+                && node.children.iter().any(|instance| {
+                    instance.is("model_instance")
+                        && instance
+                            .metadata()
+                            .get("object_id")
+                            .is_some_and(|id| id == "8")
+                })
+        }),
+        "Flight support review requires the two-plate project with the auger on plate 2"
+    );
     let input = archive::read(&options.slice.join("input.3mf"))?;
     let sliced = archive::read(&options.slice.join("sliced.3mf"))?;
     let proof: Value = serde_json::from_slice(&fs::read(options.slice.join("summary.json"))?)?;
@@ -301,10 +319,6 @@ pub fn run(root: &Path, options: &Options) -> Result<()> {
     provenance(&current, &input, &sliced, &code)?;
     let native: Value = serde_json::from_slice(&fs::read(options.slice.join("result.json"))?)?;
     ensure!(native["return_code"] == 0, "Native slice did not pass");
-    let config = xml::parse(archive::required(
-        &current,
-        "Metadata/model_settings.config",
-    )?)?;
     let object = config
         .children
         .iter()
@@ -513,6 +527,18 @@ pub fn run(root: &Path, options: &Options) -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn standalone_reports_which_print_layout_the_audit_expects() {
+        let root = crate::root();
+        let options = Options {
+            slice: PathBuf::new(),
+            project: Some(root.join("print/auger-only.3mf")),
+            output: PathBuf::new(),
+        };
+        let error = run(&root, &options).unwrap_err();
+        assert!(error.to_string().contains("auger on plate 2"));
+    }
+
     #[test]
     fn mixed_input_and_native_output_are_rejected() {
         let input = b"current aligned input";
