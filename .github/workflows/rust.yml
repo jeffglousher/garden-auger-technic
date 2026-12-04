@@ -1,0 +1,47 @@
+name: Rust checks
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  rust:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check formatting
+        run: |
+          cargo fmt --all -- --check
+          cargo fmt --manifest-path templates/limo-print-project/Cargo.toml -- --check
+      - name: Verify the starter with the fit coupon
+        shell: bash
+        run: |
+          demo="$(mktemp -d)"
+          git archive HEAD:templates/limo-print-project | tar -x -C "$demo"
+          mkdir -p "$demo/cad" "$demo/print"
+          cp experiments/garden-auger-coupons.limo "$demo/cad/fit-coupon.limo"
+          cp print/garden-auger-coupons.3mf "$demo/print/fit-coupon.3mf"
+          cd "$demo"
+          git init --quiet
+          printf '# Fit coupon validation\n\nSmoke test with the saved CAD and 3MF.\n' > docs/validation.md
+          git add -- .
+          cargo run --offline --locked -- record
+          git add -- docs/release-files.txt
+          cargo run --offline --locked -- check
+          printf '\nChanged after review.\n' >> docs/validation.md
+          git add -- docs/validation.md
+          if cargo run --offline --locked -- check > check.log 2>&1; then
+            echo "The checker accepted a stale release record."
+            exit 1
+          fi
+          cat check.log
+          grep -F 'The staged release record is out of date' check.log
+      - name: Test the auger tools
+        run: cargo test --workspace --locked

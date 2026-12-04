@@ -1,0 +1,36 @@
+name: Print release check
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Build the checker
+        run: cargo build --offline --locked
+      - name: Check the committed release record
+        id: check
+        if: ${{ hashFiles('cad/**', 'print/**', 'docs/release-files.txt') != '' }}
+        run: cargo run --offline --locked -- check
+      - name: Prepare an updated release record
+        id: record
+        if: ${{ failure() && steps.check.outcome == 'failure' }}
+        run: cargo run --offline --locked -- record
+      - name: Upload the proposed record
+        if: ${{ failure() && steps.record.outcome == 'success' }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: print-release-record
+          path: docs/release-files.txt
+          if-no-files-found: error
