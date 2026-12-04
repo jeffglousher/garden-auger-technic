@@ -1,17 +1,22 @@
-# Validation record
+# Release validation
 
-Fill this in for the files you plan to publish.
+Replace each prompt with an observed result, or write **Pending**. Link large evidence separately.
 
-## Model and fit
+## CAD and fit
 
-- Source revision and editable model
-- Critical dimensions, clearances and hardware
-- Fit and interference checks, including which measurements came from physical parts
+- **Model** — Link the checked `.limo` file. Record the Limo CAD version.
+- **Critical dimensions** — State the required and measured values, units and mating parts. Mark nominal CAD values and physical measurements separately.
+- **Fit** — Record which interference and movement checks passed and where clearance is tight.
 
-## Print projects
+## Slicing
 
-For each 3MF, record its source revision, slicer and version, printer, nozzle, plate and materials. Record the slice estimate and first-layer, support and collision checks. If the same part is exported in several variants, verify their meshes agree.
+Copy this block for each published 3MF.
 
-## Physical results
+- **Project and plates** — Link to the 3MF and list the parts on each plate.
+- **Setup** — Slicer version, printer, nozzle, build plate and materials by role. Include support and interface materials when used.
+- **Native results** — Record time and material per plate. Summarize first-layer footprint, support contact, clearance and any warnings.
 
-Record which print was tested and what passed or failed. List fit, strength or use checks still to do.
+## Physical print
+
+- **Tested setup** — Identify the printed variant, material and any differences from the saved project.
+- **Result** — Give the observed fit, removal, strength or use results. List what still needs a physical check.

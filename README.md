@@ -18,10 +18,12 @@ The two-plate projects print both housing halves together. The second plate hold
 
 - [Two plates with contrasting PETG lettering](print/garden-auger.3mf)
 - [Two plates with same-color textured lettering](print/garden-auger-single-color.3mf)
-- [Auger-only plate](print/auger-only.3mf) for reprinting the screw when you already have the other parts
+- [Auger-only plate](print/auger-only.3mf) for reprinting the 240 mm screw with the revised shaft and drive flats
 - [Individual STLs](print/parts/)
 
 ![Both print plates with Bambu Studio slicing estimates](docs/images/print-plates.png)
+
+The auger-only plate was sliced at **3 h 32 min** on an X2D with two 0.4 mm nozzles and a textured PEI plate. Assign PETG to the main nozzle (87.72 g including support bodies) and Bambu Support for PLA/PETG to the auxiliary nozzle (2.11 g for the contact layers). Reopen the 3MF, map those two materials and slice for your printer. The physical retry with these flats is pending.
 
 ## Inside the housing
 
@@ -42,4 +44,6 @@ We modeled the assembly in [Limo CAD](https://github.com/limo-cad/Limo-CAD), exp
 
 [Editable flight](cad/auger-flight.limo) · [Design and print workflow](docs/workflow.md)
 
-For another Limo CAD print project, start with the [reusable repository template](templates/limo-print-project/README.md).
+## Publish another model
+
+The [Limo CAD project starter](templates/limo-print-project/README.md) gives a new model its own CAD, print files and release notes. Its optional Rust checker flags any staged CAD, STL or 3MF that differs from the files recorded for the release.

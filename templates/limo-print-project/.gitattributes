@@ -2,3 +2,5 @@
 *.3mf binary
 *.stl binary
 *.png binary
+/docs/validation.md text eol=lf
+/docs/release-files.txt text eol=lf
