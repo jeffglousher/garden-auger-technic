@@ -17,6 +17,7 @@
     "support_type": "normal(auto)",
     "support_style": "snug",
     "support_threshold_angle": "45",
+    "support_on_build_plate_only": "1",
     "support_remove_small_overhang": "0"
   },
   "local": {
@@ -180,8 +181,9 @@
       ],
       "axis": "y",
       "inner_square": {
-        "half_width_mm": 7.9,
-        "corner_radius_mm": 1.9
+        "half_width_mm": 8.15,
+        "corner_radius_mm": 2.15,
+        "rotation_deg": 45
       },
       "profile": [
         {
@@ -216,23 +218,23 @@
         },
         {
           "position_mm": 120.6,
-          "radius_mm": 12.95,
+          "radius_mm": 12.45,
           "inner_radius_mm": 3
         },
         {
           "position_mm": 124,
-          "radius_mm": 12.95,
+          "radius_mm": 12.45,
           "inner_radius_mm": 3
         },
         {
-          "position_mm": 127,
-          "radius_mm": 12.95,
+          "position_mm": 126.8,
+          "radius_mm": 12.45,
           "inner_radius_mm": 3,
           "square_blend": 1
         },
         {
           "position_mm": 138.7,
-          "radius_mm": 12.95,
+          "radius_mm": 12.45,
           "inner_radius_mm": 3,
           "square_blend": 1
         }

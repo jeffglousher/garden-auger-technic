@@ -871,10 +871,28 @@ mod tests {
                 mesh.contains([0., near_tip + 8., sign * backing_height]),
                 "Pilot bevel lacks backing"
             );
-            ensure!(
-                mesh.contains([0., 125., sign * 13.35]) && !mesh.contains([0., 125., sign * 13.45]),
-                "Missing paired drive-journal flat"
-            );
+            for y in [121.5, 125., 135., 138.5] {
+                let z = sign * 13. - (y - 130.) * flight_slope(240.);
+                ensure!(
+                    mesh.contains([0., y, z - sign * 0.05])
+                        && !mesh.contains([0., y, z + sign * 0.05]),
+                    "Drive landing does not follow the plate tilt at Y{y}"
+                );
+            }
+            let diagonal = std::f64::consts::FRAC_1_SQRT_2;
+            for width_sign in [-1., 1.] {
+                let socket_point = |radius| {
+                    [
+                        width_sign * diagonal * radius,
+                        135.,
+                        sign * diagonal * radius,
+                    ]
+                };
+                ensure!(
+                    !mesh.contains(socket_point(7.3)) && mesh.contains(socket_point(7.4)),
+                    "Drive socket is missing a sloped 14.7 mm mating flat"
+                );
+            }
         }
         ensure!(
             !mesh.contains([0., near_tip + 8., -5.1]),

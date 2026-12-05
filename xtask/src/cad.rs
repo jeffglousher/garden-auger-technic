@@ -178,10 +178,10 @@ fn validate_labels(model: &Value) -> Result<()> {
                 .as_f64()
                 .context("Missing lettering plane")?
                 .abs()
-                - 10.2)
+                - crate::lettering::CLEARANCE_PAD_SURFACE_MM)
                 .abs()
                 < 1e-7,
-            "Lettering profiles must sit on the flat pocket floor"
+            "Lettering profiles must sit on the recessed clearance pads"
         );
     }
     ensure!(
