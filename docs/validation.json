@@ -2,6 +2,7 @@
   "housing_fit_trial": {
     "baseline_commit": "22b069a1848a3e78908410604920a8c55294cb16",
     "status": "Candidate awaiting cable fit and assembled closure",
+    "reported_print_closes_with_servo_and_cable_removed": true,
     "servo_pocket_height_mm": 20.4,
     "lettering_pad_relief_per_half_mm": 0.48,
     "lettering_mask_depth_mm": 0.72,

@@ -24,7 +24,7 @@ The owner measured 27 mm from rear case face to rear-facing mounting-ear undersi
 
 ![Upper mating face and locator clearances](images/locator-layout.svg)
 
-The first zero-clearance print was too tight. The owner selected the three-notch 4.70 mm pin after printing the fit coupons. That local fit is accepted; full housing closure still needs checking. Locator centres and upper sockets match revision 194ccec, so the new lower half is intended to mate with that upper half. Earlier locator layouts remain incompatible.
+The first zero-clearance print was too tight. The owner selected the three-notch 4.70 mm pin after printing the fit coupons. The housing used for the fit report closes fully with the servo and cable removed. Check full closure with the servo and cable installed in the revised housing. Locator centres and upper sockets match revision 194ccec, so the new lower half is intended to mate with that upper half. Earlier locator layouts remain incompatible.
 
 Install the heat-set inserts before closing the housing. Assemble the proven servo adapter with its compatible center screw, engage the square drive, place the bushing around the auger journal and seat the mechanism in the lower half. Lay the flexible cable in the split rear exit with its connector outside. The trial exit is 3.8 × 2.4 mm, with a wider bend inside. Verify that it closes around the cable without pinching before tightening the four screw joints. The clamshell provides capture without extra servo mounting hardware or clips.
 
