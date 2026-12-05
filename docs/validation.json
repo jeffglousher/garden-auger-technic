@@ -1,7 +1,7 @@
 {
   "housing_fit_trial": {
     "baseline_commit": "22b069a1848a3e78908410604920a8c55294cb16",
-    "status": "Candidate awaiting cable fit and assembled closure",
+    "status": "Measured-cable revision awaiting printed fit and assembled closure",
     "reported_print_closes_with_servo_and_cable_removed": true,
     "servo_pocket_height_mm": 20.4,
     "lettering_pad_relief_per_half_mm": 0.48,
@@ -10,13 +10,15 @@
     "upper_flat_base_area_retained_percent": 96.6,
     "nominal_interference_free_pairs": 13,
     "rear_exit_previous_mm": [6.0, 8.0],
-    "rear_exit_trial_mm": [3.8, 2.4],
-    "rear_exit_dimensions_source": "Provisional test dimensions. Actual cable cross-section pending.",
+    "measured_flexible_cable_mm": [5.00, 1.69],
+    "rear_exit_mm": [5.4, 2.2],
+    "rear_exit_dimensions_source": "Owner caliper measurement excludes the rubber boot. The boot sits in a wider pocket inside the housing.",
     "housing_plate": {
-      "contrast": { "estimated_seconds": 15454, "filament_g": 120.13 },
-      "single_color": { "estimated_seconds": 14054, "filament_g": 113.95 },
+      "contrast": { "estimated_seconds": 15427, "filament_g": 119.90 },
+      "single_color": { "estimated_seconds": 14024, "filament_g": 113.72 },
       "support_or_adhesion_paths_added": false,
-      "native_slice_warnings": false
+      "native_slice_warnings": false,
+      "terminal_layers_clear_at_each_exit_center": 5
     }
   },
   "auger_support_flats": {
@@ -29,12 +31,12 @@
     "mesh_sha256": "6b8581f9b34f978c0df8699e1715387a51c9cdc1da283ba7e910f920ccc584e3",
     "print_projects": {
       "garden-auger.3mf": {
-        "sha256": "cda7acbf6a22d8338f8daeddacba688c0378743c85376e1d200e5489ba5bd6ee",
-        "plate_total_seconds": [15454, 14922]
+        "sha256": "a7ca84c105094081153cb20acf0339752aa7f492da7142b346859245f510ef98",
+        "plate_total_seconds": [15427, 14922]
       },
       "garden-auger-single-color.3mf": {
-        "sha256": "dd916012ff23ecb0d7e528378b9d921b0b7907fce87cbc6f07599446025f1de0",
-        "plate_total_seconds": [14054, 14922]
+        "sha256": "76cbc484fe9d1d38cd4777fdcba782975da4afd6a526a8db2c3ee65a48f1d4ca",
+        "plate_total_seconds": [14024, 14922]
       },
       "auger-only.3mf": {
         "sha256": "db44acf634a340508d02691527cd00d3984c0cf13f938dccc800901c5437f188",
@@ -401,16 +403,16 @@
       "Auger top",
       "Auger underside"
     ],
-    "print_project_sha256": "cda7acbf6a22d8338f8daeddacba688c0378743c85376e1d200e5489ba5bd6ee",
+    "print_project_sha256": "a7ca84c105094081153cb20acf0339752aa7f492da7142b346859245f510ef98",
     "images": {
-      "exploded.png": "3be99d930105c8b225c415c9426fba290865d64b6029beb2c07802640f74dd22",
-      "exploding-drive.gif": "43ab2082514def16f7cb3332d245711273d359ee9ea3e101d2847afc58bdae77",
-      "housing-lower.png": "ce998651d26df59896b579b82e949ee05bf3c0d5ae2ab28bb52d2a82947714bf",
-      "housing-upper.png": "e737b84ec82487de429cf39118b6a7056486e3c128f80e1495f80a03c4c0047b",
+      "exploded.png": "831a9fbb50322e49c047aa484cc7aad207f62e05d5361e5e4f75f1851e5f3962",
+      "exploding-drive.gif": "7be557aa4c48ffc4c2548a13d7ba83e6971c4784eca5090efe0c3381cb5d3af6",
+      "housing-lower.png": "8139a410014e5804ce2e73805e6fbff94651bd2bd375a5388ed234b47c73d6c7",
+      "housing-upper.png": "7f45895c6a44704a4cebf36d5ac65295df1f27b1f6634151150384a926bae115",
       "inside-labels.png": "bc259c288a125cf5130c16dc353f2f0b9bd1ba879775028fad524bb8992a74f1",
-      "locator-layout.svg": "afd0eeccf0f51e142ccdbd771afbba51f8ecc1ec1bec8267dd94ea25083e5f78",
-      "print-plates.png": "154319a259bf63a51b8f85ec629b40cb2e065bea3f1081158c50ab300a6d4e1a",
-      "turntable.gif": "c96d4c3ca85813b9feacde3f2de5b6ca25aec066322fa85ba12bcbd7430311ff",
+      "locator-layout.svg": "dbb8a704a9bf428597a47da527ec4400d55c29f6d21f453a703280c754adaa1b",
+      "print-plates.png": "8259bd2bbbee344922a42cfc48dd0fd601b3e2e349a40ed87317ce7b01288378",
+      "turntable.gif": "fe87b29ebb1c84be7ed605d42a745d123539dfaf5771dd7ccd58b32de2393ce6",
       "sliced-labels.png": "71b8fa6a52f7546bcb8662480933d0b62575705a667928c67da6009b6e444e44",
       "same-color-lettering.png": "bede0bb7f959d57023abc905c77c223dd030ad926a0c1a4c74209700eb127eda",
       "single-color-housing-labels.png": "7bd70240505dda816e26d7b0bd09137a92d0fa270b73a4be5a0b213cc1b8f4ba",
@@ -421,8 +423,8 @@
     "lettering_configuration_sha256": "922a7b0d78bc01ddc3d32495e9cc019d6762ae64557b31aef9bfb9156e0e499e",
     "housing_and_print_plate_stills_visually_reviewed": true,
     "rendering_preserves_source_model": true,
-    "plate_image_update": "Housing trial plate image refreshed from the native contrasting-lettering slice",
-    "model_sha256": "8ee16dd4fc1226f3c0f08576b1d5910c72b55f58d1ab09b2ea031d5f68afcfbd"
+    "plate_image_update": "Housing plate image refreshed after sizing the rear exit to the measured cable",
+    "model_sha256": "7b6ecd80ec1dec0f6704f901a48b9a0ba792663f519f2ad6e073daa4aae96b95"
   },
   "tooling": {
     "implementation": "Rust cargo xtask; no Python runtime",
