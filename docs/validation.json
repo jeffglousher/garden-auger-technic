@@ -27,7 +27,30 @@
         }
       }
     },
-    "physical_retry_confirmed": false
+    "physical_retry_confirmed": false,
+    "physical_print": {
+      "project": "print/auger-only.3mf",
+      "printer": "Bambu Lab X2D",
+      "nozzle_mm": [0.4, 0.4],
+      "build_plate": "Textured PEI",
+      "part_and_support_body": "PETG",
+      "support_interface": "Bambu Support for PLA/PETG",
+      "first_attempt": {
+        "status": "stopped by operator",
+        "operator_report": "The print lifted from an unwashed plate."
+      },
+      "cleaned_plate_retry": {
+        "observed_date": "2026-12-05",
+        "plate_clear_on_live_camera_before_submission": true,
+        "bed_leveling": "On",
+        "slice_estimate_seconds": 12742,
+        "slice_estimate_total_g": 89.81,
+        "observed_layer": 13,
+        "total_layers": 154,
+        "status_at_observation": "printing",
+        "pending": ["completed print", "support removal", "assembled fit", "soil trial"]
+      }
+    }
   },
   "surface_baseline": {
     "settings_source": "print/reinforcement.json",

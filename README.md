@@ -23,7 +23,7 @@ The two-plate projects print both housing halves together. The second plate hold
 
 ![Both print plates with Bambu Studio slicing estimates](docs/images/print-plates.png)
 
-The auger-only plate was sliced at **3 h 32 min** on an X2D with two 0.4 mm nozzles and a textured PEI plate. Assign PETG to the main nozzle (87.72 g including support bodies) and Bambu Support for PLA/PETG to the auxiliary nozzle (2.11 g for the contact layers). Reopen the 3MF, map those two materials and slice for your printer. The physical retry with these flats is pending.
+The auger-only plate was sliced at **3 h 32 min** on an X2D with two 0.4 mm nozzles and a textured PEI plate. Assign PETG to the main nozzle (87.72 g including support bodies) and Bambu Support for PLA/PETG to the auxiliary nozzle (2.11 g for the contact layers). Reopen the 3MF, map those two materials and slice for your printer. The first print lifted and was stopped. The [print validation record](docs/validation.json) tracks the retry on a washed plate.
 
 ## Inside the housing
 
