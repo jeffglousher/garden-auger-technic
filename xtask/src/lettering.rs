@@ -9,6 +9,7 @@ use std::{
 };
 
 const GRID: f64 = 0.8;
+pub(crate) const CLEARANCE_PAD_SURFACE_MM: f64 = 10.68;
 type MeshData = (Vec<[f64; 3]>, Vec<[usize; 3]>);
 
 #[derive(Clone)]
@@ -80,8 +81,8 @@ pub fn load(root: &Path) -> Result<Vec<Region>> {
                 .as_f64()
                 .context("Missing lettering plane")?;
             ensure!(
-                (surface.abs() - 10.2).abs() < 1e-7,
-                "Lettering must be flush with the pocket floor"
+                (surface.abs() - CLEARANCE_PAD_SURFACE_MM).abs() < 1e-7,
+                "Lettering must be flush with the recessed clearance pad"
             );
             ensure!(
                 serde_json::from_value::<[f64; 3]>(s["basis"]["normal"].clone())? == [0., 0., 1.],
@@ -340,7 +341,8 @@ mod tests {
             assert!(
                 r.points
                     .iter()
-                    .all(|p| p[2].abs() >= 10.2 - 1e-8 && p[2].abs() <= 10.92 + 1e-8)
+                    .all(|p| p[2].abs() >= CLEARANCE_PAD_SURFACE_MM - 1e-8
+                        && p[2].abs() <= CLEARANCE_PAD_SURFACE_MM + 0.72 + 1e-8)
             );
         }
         Ok(())

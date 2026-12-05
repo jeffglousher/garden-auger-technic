@@ -8,7 +8,7 @@ A printable garden auger driven by a continuous-rotation servo. The two-piece ho
 
 ## What you'll print
 
-- **Housing.** Two halves with flat print bases, four screw joints and flush part and hardware labels inside.
+- **Housing.** Two halves with flat print bases, four screw joints and recessed pads with flush part and hardware labels.
 - **Auger.** A 240 mm screw with a backed chisel tip, thick flights and a rotating dirt shield. Shallow flats help support the shaft and drive journal during printing.
 - **Drive.** A square adapter connects the servo to the auger. A round PLA bushing guides the journal.
 

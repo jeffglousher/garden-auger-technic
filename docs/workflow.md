@@ -60,9 +60,9 @@ The full assembly and lettering coupons use five solid top layers (1.2 mm at 0.2
 
 ## Flush lettering
 
-`print/lettering.json` selects the two native lettering sketches, a 0.72 mm material depth and PETG filament3 for contrast. The Rust rebuild follows the sketches' closed 0.8 mm stencil grid, preserving letter counters, and makes closed color masks ending exactly at the pocket floors. It checks that every mask vertex sits in its solid parent, with the exposed face on the floor. These regions set only `extruder`; they add no plastic outside the housing and carry no strength or adhesion overrides.
+`print/lettering.json` selects the two native lettering sketches, a 0.72 mm material depth and PETG filament 3 for contrast. The Rust rebuild follows the sketches' closed 0.8 mm stencil grid and preserves letter counters. The color masks end flush with the label pads, which sit 0.48 mm below the adjacent servo pocket floors. The rebuild checks that every mask vertex sits in its solid parent. The contrast masks set only `extruder`.
 
-Use `--single-color-lettering` for the single-color version, or set `filament` to1 in `print/lettering.json`. A plain same-color assignment was merged away by Bambu on the first coupon. The revised mask also sets `top_surface_pattern` to `concentric`, so its letter boundaries survive as distinct surface paths. The surrounding face keeps its global pattern. There is no geometric recess or raised text; nominal surface height, layer count and wall settings stay unchanged. Texture has less contrast than a second color and still needs a physical readability check.
+Use `--single-color-lettering` for the single-color version, or set `filament` to 1 in `print/lettering.json`. A plain same-color assignment was merged away by Bambu on the first coupon. The single-color mask sets `top_surface_pattern` to `concentric` so the letter boundaries survive as distinct surface paths on the pad. The surrounding face uses the global pattern. Check readability on the printed housing.
 
 ![Actual sliced surface paths before and after preserving the same-color lettering](images/same-color-lettering.png)
 

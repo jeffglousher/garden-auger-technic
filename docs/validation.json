@@ -1,4 +1,23 @@
 {
+  "housing_fit_trial": {
+    "baseline_commit": "22b069a1848a3e78908410604920a8c55294cb16",
+    "status": "Candidate awaiting cable fit and assembled closure",
+    "servo_pocket_height_mm": 20.4,
+    "lettering_pad_relief_per_half_mm": 0.48,
+    "lettering_mask_depth_mm": 0.72,
+    "upper_shoulder_taper_at_servo_ears_mm": 3.0,
+    "upper_flat_base_area_retained_percent": 96.6,
+    "nominal_interference_free_pairs": 13,
+    "rear_exit_previous_mm": [6.0, 8.0],
+    "rear_exit_trial_mm": [3.8, 2.4],
+    "rear_exit_dimensions_source": "Provisional test dimensions. Actual cable cross-section pending.",
+    "housing_plate": {
+      "contrast": { "estimated_seconds": 15454, "filament_g": 120.13 },
+      "single_color": { "estimated_seconds": 14054, "filament_g": 113.95 },
+      "support_or_adhesion_paths_added": false,
+      "native_slice_warnings": false
+    }
+  },
   "auger_support_flats": {
     "length_mm": 240,
     "drive_flat_depth_mm": 0.6,
@@ -9,12 +28,12 @@
     "mesh_sha256": "6b8581f9b34f978c0df8699e1715387a51c9cdc1da283ba7e910f920ccc584e3",
     "print_projects": {
       "garden-auger.3mf": {
-        "sha256": "1c57e5b738231d489d298a9936dfb8a4f912277e8b999311eb03d843686406fa",
-        "plate_total_seconds": [16022, 14922]
+        "sha256": "cda7acbf6a22d8338f8daeddacba688c0378743c85376e1d200e5489ba5bd6ee",
+        "plate_total_seconds": [15454, 14922]
       },
       "garden-auger-single-color.3mf": {
-        "sha256": "b4c5dd47bade345a01d468284418deffb287b7ce2b58459867bc1cba19b73bde",
-        "plate_total_seconds": [13976, 14922]
+        "sha256": "dd916012ff23ecb0d7e528378b9d921b0b7907fce87cbc6f07599446025f1de0",
+        "plate_total_seconds": [14054, 14922]
       },
       "auger-only.3mf": {
         "sha256": "db44acf634a340508d02691527cd00d3984c0cf13f938dccc800901c5437f188",
@@ -185,7 +204,7 @@
   "model": {
     "path": "garden-auger.limo",
     "sha256": "0d0bd9456726f8623c6956bbba4c855b23ebc05a33d6967548f87410f113a500",
-    "feature_count": 98,
+    "feature_count": 110,
     "previous_feature_count": 153,
     "retired_features_removed": 63,
     "unused_sketches_removed": 6,
@@ -381,16 +400,16 @@
       "Auger top",
       "Auger underside"
     ],
-    "print_project_sha256": "1c57e5b738231d489d298a9936dfb8a4f912277e8b999311eb03d843686406fa",
+    "print_project_sha256": "cda7acbf6a22d8338f8daeddacba688c0378743c85376e1d200e5489ba5bd6ee",
     "images": {
-      "exploded.png": "8751944b0160effd19806a1e771ba3fb1b57dfad79c87c75c7b110c7c3c12233",
-      "exploding-drive.gif": "c3cb7685ba47ffab36f2ac52df6eb0a1bb3da7accf3f754f9fa5aa5203e4af5e",
-      "housing-lower.png": "3ff45fe4b52efad9578d10429fb965a421fe28f224ee3f9d4a296f9d441b7925",
-      "housing-upper.png": "7cd1bf8b674ca6c8a71a19ee51d76e5638cff81477306f8ee37440fab5694fff",
-      "inside-labels.png": "db9bf8c6b10e4ffb321d5c97fb7843319578074506c08d8d6d4ceff38ca5bb3d",
-      "locator-layout.svg": "d4f8d55557484ea5ac2415a6f3bd2a8b60eb83b836e5043c8590e2e1470a02c0",
-      "print-plates.png": "00888ede6ff89901290ee83eb544f8ed155bada261e3f0fe47433a2d04ed378f",
-      "turntable.gif": "b619d7bae6a06cd8c8d38f567b2c001a500fbc9ffb3022e7f770cb25b415ec21",
+      "exploded.png": "3be99d930105c8b225c415c9426fba290865d64b6029beb2c07802640f74dd22",
+      "exploding-drive.gif": "43ab2082514def16f7cb3332d245711273d359ee9ea3e101d2847afc58bdae77",
+      "housing-lower.png": "ce998651d26df59896b579b82e949ee05bf3c0d5ae2ab28bb52d2a82947714bf",
+      "housing-upper.png": "e737b84ec82487de429cf39118b6a7056486e3c128f80e1495f80a03c4c0047b",
+      "inside-labels.png": "bc259c288a125cf5130c16dc353f2f0b9bd1ba879775028fad524bb8992a74f1",
+      "locator-layout.svg": "afd0eeccf0f51e142ccdbd771afbba51f8ecc1ec1bec8267dd94ea25083e5f78",
+      "print-plates.png": "154319a259bf63a51b8f85ec629b40cb2e065bea3f1081158c50ab300a6d4e1a",
+      "turntable.gif": "c96d4c3ca85813b9feacde3f2de5b6ca25aec066322fa85ba12bcbd7430311ff",
       "sliced-labels.png": "71b8fa6a52f7546bcb8662480933d0b62575705a667928c67da6009b6e444e44",
       "same-color-lettering.png": "bede0bb7f959d57023abc905c77c223dd030ad926a0c1a4c74209700eb127eda",
       "single-color-housing-labels.png": "7bd70240505dda816e26d7b0bd09137a92d0fa270b73a4be5a0b213cc1b8f4ba",
@@ -399,10 +418,10 @@
       "torque-paths.svg": "ff7fa244892394ff512d775efb3ede4118ae9e797c27c0c5e4f3053a65b54c7e"
     },
     "lettering_configuration_sha256": "922a7b0d78bc01ddc3d32495e9cc019d6762ae64557b31aef9bfb9156e0e499e",
-    "gallery_stills_and_sampled_frames_visually_reviewed": true,
+    "housing_and_print_plate_stills_visually_reviewed": true,
     "rendering_preserves_source_model": true,
-    "plate_image_update": "Print plate image refreshed from native slices of the paired drive flats revision",
-    "model_sha256": "1cb703fee9f9fa7dfac145d74c049fe8bf61b7747bd42f7c2d9445f8e80b8331"
+    "plate_image_update": "Housing trial plate image refreshed from the native contrasting-lettering slice",
+    "model_sha256": "8ee16dd4fc1226f3c0f08576b1d5910c72b55f58d1ab09b2ea031d5f68afcfbd"
   },
   "tooling": {
     "implementation": "Rust cargo xtask; no Python runtime",
