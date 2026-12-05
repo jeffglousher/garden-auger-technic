@@ -23,31 +23,46 @@
   },
   "auger_support_flats": {
     "length_mm": 240,
-    "drive_flat_depth_mm": 0.6,
-    "drive_flat_width_mm": 8.11,
+    "drive_flat_depth_at_y130_mm": 1.0,
+    "drive_flat_width_at_y130_mm": 10.39,
     "minimum_nominal_bushing_clearance_mm": 0.3,
     "assembly_pairs_without_interference": 13,
-    "mesh_triangles": 42316,
-    "mesh_sha256": "6b8581f9b34f978c0df8699e1715387a51c9cdc1da283ba7e910f920ccc584e3",
+    "mesh_triangles": 42530,
+    "mesh_sha256": "c1e9404fd1217a75f8e04e0647a2c8d83d8728ec26c1a805a3778f4915379a4e",
     "print_projects": {
       "garden-auger.3mf": {
-        "sha256": "a7ca84c105094081153cb20acf0339752aa7f492da7142b346859245f510ef98",
-        "plate_total_seconds": [15427, 14922]
+        "sha256": "dcc4ab0bca70d64d1e2b0bedcb9ec79ccc98221b4e381a59a21bec9c725abfa4",
+        "plate_total_seconds": [15427, 14854]
       },
       "garden-auger-single-color.3mf": {
-        "sha256": "76cbc484fe9d1d38cd4777fdcba782975da4afd6a526a8db2c3ee65a48f1d4ca",
-        "plate_total_seconds": [14024, 14922]
+        "sha256": "9e5060d47916a2a8c938b0636688a2e04aa529c24693daabce1d07e9268eac31",
+        "plate_total_seconds": [14024, 14854]
       },
       "auger-only.3mf": {
-        "sha256": "db44acf634a340508d02691527cd00d3984c0cf13f938dccc800901c5437f188",
-        "plate_total_seconds": [12746],
-        "petg_g": 87.72,
-        "support_interface_g": 2.11,
+        "sha256": "350792e583d845ef91aef6eec67cc5972eb8f50d78ceecf9a9b624579d2bf02d",
+        "plate_total_seconds": [12689],
+        "petg_g": 86.75,
+        "support_interface_g": 1.94,
         "sampled_interface_paths": {
           "journal": { "covered": 1116, "sampled": 1116 },
-          "drive_end": { "covered": 1017, "sampled": 1023 }
+          "drive_end": { "covered": 992, "sampled": 992 }
         }
       }
+    },
+    "drive_fit": {
+      "source_of_printed_peg_measurement": "Owner caliper report",
+      "printed_peg_across_flats_mm": [14.0, 12.6],
+      "adapter_model_and_manufacturing_mesh_mm": [14.0, 14.0],
+      "socket_mm_across_flats": 14.7,
+      "socket_rotation_deg": 45,
+      "socket_depth_mm": 12.4,
+      "nominal_minimum_adapter_clearance_mm": 0.35,
+      "paired_drive_flats_parallel_to_saved_bed": true,
+      "supports_start_on_build_plate_only": true,
+      "support_paths_in_socket_fit_envelope": 0,
+      "flight_flat_interface_samples_covered": 5822,
+      "flight_flat_interface_samples_total": 5822,
+      "status": "Candidate awaiting a printed fit and adhesion check"
     },
     "physical_retry_confirmed": false,
     "physical_print": {
@@ -61,7 +76,7 @@
         "status": "stopped by operator",
         "operator_report": "The print lifted from an unwashed plate."
       },
-      "cleaned_plate_retry": {
+      "cleaned_plate_retry_before_drive_fit_revision": {
         "observed_date": "2026-12-05",
         "plate_clear_on_live_camera_before_submission": true,
         "bed_leveling": "On",
@@ -207,7 +222,7 @@
   "model": {
     "path": "garden-auger.limo",
     "sha256": "0d0bd9456726f8623c6956bbba4c855b23ebc05a33d6967548f87410f113a500",
-    "feature_count": 110,
+    "feature_count": 115,
     "previous_feature_count": 153,
     "retired_features_removed": 63,
     "unused_sketches_removed": 6,
@@ -403,28 +418,28 @@
       "Auger top",
       "Auger underside"
     ],
-    "print_project_sha256": "a7ca84c105094081153cb20acf0339752aa7f492da7142b346859245f510ef98",
+    "print_project_sha256": "dcc4ab0bca70d64d1e2b0bedcb9ec79ccc98221b4e381a59a21bec9c725abfa4",
     "images": {
-      "exploded.png": "831a9fbb50322e49c047aa484cc7aad207f62e05d5361e5e4f75f1851e5f3962",
-      "exploding-drive.gif": "7be557aa4c48ffc4c2548a13d7ba83e6971c4784eca5090efe0c3381cb5d3af6",
+      "exploded.png": "94a5c0a0eac8328e02dda57e7d1ad64f4818f78deb2409afc135724a16e9c8c9",
+      "exploding-drive.gif": "f8262dd194a9808448ac5c3af299821eaa1b74224ccd898eece2498774769625",
       "housing-lower.png": "8139a410014e5804ce2e73805e6fbff94651bd2bd375a5388ed234b47c73d6c7",
       "housing-upper.png": "7f45895c6a44704a4cebf36d5ac65295df1f27b1f6634151150384a926bae115",
       "inside-labels.png": "bc259c288a125cf5130c16dc353f2f0b9bd1ba879775028fad524bb8992a74f1",
       "locator-layout.svg": "dbb8a704a9bf428597a47da527ec4400d55c29f6d21f453a703280c754adaa1b",
-      "print-plates.png": "8259bd2bbbee344922a42cfc48dd0fd601b3e2e349a40ed87317ce7b01288378",
+      "print-plates.png": "428a4ed369a7a4f130c2c0175d862664e0ffb45c21c3f6ea865e62e0a87d8c3d",
       "turntable.gif": "fe87b29ebb1c84be7ed605d42a745d123539dfaf5771dd7ccd58b32de2393ce6",
       "sliced-labels.png": "71b8fa6a52f7546bcb8662480933d0b62575705a667928c67da6009b6e444e44",
       "same-color-lettering.png": "bede0bb7f959d57023abc905c77c223dd030ad926a0c1a4c74209700eb127eda",
       "single-color-housing-labels.png": "7bd70240505dda816e26d7b0bd09137a92d0fa270b73a4be5a0b213cc1b8f4ba",
-      "auger-240.png": "92a558f408d03e51fab245e4bc5a19f1ddaf03fe196d520216e650362b4b7e95",
+      "auger-240.png": "9d4a6429ae8788a02de806168830defb842470c68f23cc37dd8e891dac31672d",
       "auger-infill.svg": "88fadb52a545920887679e96648764d23a90e60c4af891fb64af142ffaf3ccd8",
       "torque-paths.svg": "ff7fa244892394ff512d775efb3ede4118ae9e797c27c0c5e4f3053a65b54c7e"
     },
     "lettering_configuration_sha256": "922a7b0d78bc01ddc3d32495e9cc019d6762ae64557b31aef9bfb9156e0e499e",
     "housing_and_print_plate_stills_visually_reviewed": true,
     "rendering_preserves_source_model": true,
-    "plate_image_update": "Housing plate image refreshed after sizing the rear exit to the measured cable",
-    "model_sha256": "7b6ecd80ec1dec0f6704f901a48b9a0ba792663f519f2ad6e073daa4aae96b95"
+    "plate_image_update": "Print plate image refreshed from the housing and drive fit revision",
+    "model_sha256": "b204af1f2e1c051a16570034a4ed66f4f38022300d6ce2e1bbf2c1405245b87d"
   },
   "tooling": {
     "implementation": "Rust cargo xtask; no Python runtime",
