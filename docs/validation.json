@@ -21,6 +21,48 @@
       "terminal_layers_clear_at_each_exit_center": 5
     }
   },
+  "auger_long_anchor_trial": {
+    "base_commit": "4039873a23f3c7582f0176f79232afa5c7814ee8",
+    "cad_project": {
+      "path": "cad/auger-long-anchor.limo",
+      "sha256": "4227727affc20a22e8443539170617e01a538c8d200c263e1f6608ceed314063"
+    },
+    "stl": {
+      "path": "print/trials/auger-long-anchor.stl",
+      "sha256": "2574d9f558e208cedeba46ffa5ed1aa4844be8dca4617d659ecc470598355478",
+      "triangles": 42962
+    },
+    "bambu_project": {
+      "path": "print/trials/auger-long-anchor.3mf",
+      "sha256": "4fa179e8580f2432ff963a89ac2a821a14e43ae851241cb21f91df2e7a61c42c",
+      "wall_loops": 3,
+      "bulk_infill": "20% gyroid",
+      "auger_reinforcement": "60% gyroid"
+    },
+    "rounded_foot_mm": [14, 22],
+    "removable_contact_mm": [6.4, 7],
+    "native_print_checks": {
+      "published_project_reslice_warnings": false,
+      "sent_job_slice_estimate_seconds": 15194,
+      "sent_job_slice_estimate_total_g": 78.55,
+      "sent_gcode_sha256": "d0b022c87d8960e00a0355f16e98077f29d7616f58a96446eb363133b03b85ea",
+      "programmed_first_layer_anchor_area_mm2": 288.6,
+      "working_flight_interface_samples": { "covered": 3766, "total": 3766 },
+      "journal_interface_samples": { "covered": 1116, "total": 1116 },
+      "support_paths_in_socket_fit_envelope": 0
+    },
+    "physical_print": {
+      "started_on": "2026-12-12",
+      "feedback_on": "2026-12-13",
+      "printer": "Bambu Lab X2D",
+      "build_plate": "Washed textured PEI",
+      "part_anchor_and_support_body": "Yellow PETG",
+      "support_interface": "Bambu Support for PLA/PETG",
+      "operator_report": "The auger printed successfully overall. The area near the support started to bend upward.",
+      "lift_measured": false,
+      "pending": ["Support adjustment and repeat PETG print", "Anchor removal and drive-end finish", "Printed adapter and bushing fit", "Drive torque and soil trial"]
+    }
+  },
   "auger_support_flats": {
     "length_mm": 240,
     "drive_flat_depth_at_y130_mm": 1.0,

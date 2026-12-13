@@ -23,7 +23,7 @@ The two-plate projects print both housing halves together. The second plate hold
 
 ![Both print plates with Bambu Studio slicing estimates](docs/images/print-plates.png)
 
-The auger-only plate was sliced at **3 h 32 min** on an X2D with two 0.4 mm nozzles and a textured PEI plate. Assign PETG to the main nozzle (87.72 g including support bodies) and Bambu Support for PLA/PETG to the auxiliary nozzle (2.11 g for the contact layers). Reopen the 3MF, map those two materials and slice for your printer. The first print lifted and was stopped. The [print validation record](docs/validation.json) tracks the retry on a washed plate.
+The [long-anchor auger trial](print/trials/auger-long-anchor.3mf) uses a removable bed anchor and 60% gyroid along the drive load path. It completed in yellow PETG on the X2D, with some upward bending near the support. The slice estimated **4 h 13 min** and **78.55 g**. Support adjustment and another print test are still needed. See the [editable trial model](cad/auger-long-anchor.limo) and [print validation record](docs/validation.json).
 
 ## Inside the housing
 

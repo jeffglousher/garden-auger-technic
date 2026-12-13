@@ -8,6 +8,8 @@ The `.limo` model owns fitted solid geometry and the two named lettering sketche
 
 For an auger geometry change, fuse the shaft and flight in a CAD export copy. Replace the auger STL and its mesh in both full projects and the [auger-only plate](../print/auger-only.3mf). Rebuild the full projects, bring the rebuilt auger reinforcement into the auger-only plate, and slice that plate separately using its own placement.
 
+The [long-anchor trial](../print/trials/auger-long-anchor.3mf) has its own [editable Limo CAD project](../cad/auger-long-anchor.limo) and [STL](../print/trials/auger-long-anchor.stl). The 14 × 22 mm rounded foot is fused to the drive flat through a removable 6.4 × 7 mm contact. The project keeps three walls and uses 60% gyroid in the auger reinforcement region. Slice with PETG for the auger, foot and support bodies and Bambu Support for PLA/PETG on the auxiliary nozzle for the contact layers. The trial completed with some upward bending near the support. Check that area after cooldown on the next revision, then check anchor removal, adapter fit and drive torque.
+
 The model also saves **Exploded assembly**, **Inside the housing**, **Lower housing labels** and **Upper housing labels** views. Limo resolves their component offsets and cameras without changing the mechanical assembly. The gallery uses those native meshes and resolved poses; the turntable, rotating-drive explosion GIFs and part callouts are rendered and encoded externally. They illustrate the parts rather than defining an assembly motion constraint. Plate previews and time/material estimates come directly from the saved Bambu project. Asset hashes and source details are recorded in [validation.json](validation.json).
 
 ## Rebuild the tools and images
