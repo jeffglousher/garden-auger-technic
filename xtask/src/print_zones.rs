@@ -41,10 +41,13 @@ pub struct Section {
 pub struct RoundedSquare {
     pub half_width_mm: f64,
     pub corner_radius_mm: f64,
+    #[serde(default)]
+    pub rotation_deg: f64,
 }
 
 impl RoundedSquare {
     fn radius(&self, angle: f64) -> f64 {
+        let angle = angle - self.rotation_deg.to_radians();
         let x = angle.cos().abs();
         let y = angle.sin().abs();
         let flat = self.half_width_mm / x.max(y);
@@ -133,6 +136,7 @@ impl Zone {
             ensure!(
                 square.half_width_mm.is_finite()
                     && square.corner_radius_mm.is_finite()
+                    && square.rotation_deg.is_finite()
                     && square.corner_radius_mm > 0.
                     && square.corner_radius_mm <= square.half_width_mm,
                 "Invalid rounded-square opening"
@@ -293,5 +297,16 @@ mod tests {
         assert!(volume > 0.);
         assert!(edges.values().all(|v| *v == (2, 0)));
         Ok(())
+    }
+
+    #[test]
+    fn rotated_opening_keeps_its_flat_and_corner_clearances() {
+        let square = RoundedSquare {
+            half_width_mm: 8.15,
+            corner_radius_mm: 2.15,
+            rotation_deg: 45.,
+        };
+        assert!((square.radius(std::f64::consts::FRAC_PI_4) - 8.15).abs() < 1e-10);
+        assert!((square.radius(0.) - (6. * std::f64::consts::SQRT_2 + 2.15)).abs() < 1e-10);
     }
 }

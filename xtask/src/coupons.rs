@@ -597,9 +597,7 @@ pub fn run(root: &Path, options: &Options) -> Result<()> {
     let mut model = canonical(&mut client)?;
     add_locators(&mut model, &source, &coupons)?;
     for (i, c) in coupons.iter().enumerate().skip(4) {
-        let mut sketch = source["sketches"]
-            .as_array()
-            .unwrap()
+        let mut sketch = lettering::coupon_sketches(root)?
             .iter()
             .find(|s| s["feature_id"] == 395)
             .unwrap()

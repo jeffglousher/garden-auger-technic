@@ -17,7 +17,7 @@ pub struct Options {
     pub executable: Option<PathBuf>,
     #[arg(long, default_value = ".build/long-auger")]
     pub evidence: PathBuf,
-    /// Replace the model, auger STL and all three print-project meshes after native validation.
+    /// Replace the model, auger STL and both print-project meshes after native validation.
     #[arg(long)]
     pub install: bool,
 }
@@ -37,11 +37,7 @@ const PILOT_BEVEL_LENGTH: f64 = 9.;
 const PILOT_BLEND_LENGTH: f64 = 17.2;
 const PILOT_BEVELS: [&str; 2] = ["Upper pilot bevel", "Lower pilot bevel"];
 const STANDALONE_PROJECT: &str = "print/auger-only.3mf";
-const PRINT_PROJECTS: [&str; 3] = [
-    "print/garden-auger.3mf",
-    "print/garden-auger-single-color.3mf",
-    STANDALONE_PROJECT,
-];
+const PRINT_PROJECTS: [&str; 2] = ["print/garden-auger.3mf", STANDALONE_PROJECT];
 
 fn flight_start(length: f64) -> f64 {
     -(length - OLD_LENGTH) - 0.9
@@ -871,10 +867,28 @@ mod tests {
                 mesh.contains([0., near_tip + 8., sign * backing_height]),
                 "Pilot bevel lacks backing"
             );
-            ensure!(
-                mesh.contains([0., 125., sign * 13.35]) && !mesh.contains([0., 125., sign * 13.45]),
-                "Missing paired drive-journal flat"
-            );
+            for y in [121.5, 125., 135., 138.5] {
+                let z = sign * 13. - (y - 130.) * flight_slope(240.);
+                ensure!(
+                    mesh.contains([0., y, z - sign * 0.05])
+                        && !mesh.contains([0., y, z + sign * 0.05]),
+                    "Drive landing does not follow the plate tilt at Y{y}"
+                );
+            }
+            let diagonal = std::f64::consts::FRAC_1_SQRT_2;
+            for width_sign in [-1., 1.] {
+                let socket_point = |radius| {
+                    [
+                        width_sign * diagonal * radius,
+                        135.,
+                        sign * diagonal * radius,
+                    ]
+                };
+                ensure!(
+                    !mesh.contains(socket_point(7.3)) && mesh.contains(socket_point(7.4)),
+                    "Drive socket is missing a sloped 14.7 mm mating flat"
+                );
+            }
         }
         ensure!(
             !mesh.contains([0., near_tip + 8., -5.1]),

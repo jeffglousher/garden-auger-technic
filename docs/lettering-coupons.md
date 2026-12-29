@@ -8,7 +8,7 @@ These coupons compare **7 mm and 8 mm capitals** in a heavy, condensed typeface 
 
 Each file holds two flat plaques: **31.3 × 35.5 mm** for 7 mm letters and **34.6 × 39.5 mm** for 8 mm letters. Both are 2.72 mm thick. Their layer phase matches the housing label floors. There are no raised letters or recessed grooves. Single-color texture keeps the letter paths in slicing, but its visible contrast depends on the printed finish and lighting.
 
-The four rows are a proposed short part ID `GA-L1`, screw `M3X18`, pilot diameter/depth `D4X6.7`, and insert `M3X5.7`. These are lettering trials; final placement and complete housing annotations follow the printed choice. The production model and its accepted 4.70 mm locating pins are unchanged.
+The four rows are a proposed short part ID `GA-L1`, screw `M3X18`, pilot diameter/depth `D4X6.7`, and insert `M3X5.7`. The assembled prototype was hard to read, so the housing now prints plain. These coupons preserve the lettering experiments.
 
 Both projects use the saved 0.4 mm nozzle, PETG, 0.24 mm layers, three walls, 15% grid, five top layers (1.2 mm) and three bottom layers. They print by layer with no support, brim, skirt, raft or prime tower. The AMS project uses logical filament1 for the base and filament3 for the text; map both to PETG. The single-color project uses filament1 only and needs no AMS.
 

@@ -1,4 +1,3 @@
-use crate::archive;
 use anyhow::{Context, Result, ensure};
 use serde::Deserialize;
 use serde_json::Value;
@@ -9,6 +8,7 @@ use std::{
 };
 
 const GRID: f64 = 0.8;
+pub(crate) const CLEARANCE_PAD_SURFACE_MM: f64 = 10.68;
 type MeshData = (Vec<[f64; 3]>, Vec<[usize; 3]>);
 
 #[derive(Clone)]
@@ -46,6 +46,12 @@ struct Definition {
     sketch_id: u64,
 }
 
+pub fn coupon_sketches(root: &Path) -> Result<Vec<Value>> {
+    Ok(serde_json::from_slice(&fs::read(
+        root.join("experiments/lettering-sketches.json"),
+    )?)?)
+}
+
 pub fn load(root: &Path) -> Result<Vec<Region>> {
     let settings: Settings = serde_json::from_slice(&fs::read(root.join("print/lettering.json"))?)?;
     ensure!(
@@ -60,8 +66,7 @@ pub fn load(root: &Path) -> Result<Vec<Region>> {
         settings.regions.len() == 2,
         "Both housing lettering regions are required"
     );
-    let entries = archive::read(&root.join("garden-auger.limo"))?;
-    let model: Value = serde_json::from_slice(archive::required(&entries, "model.json")?)?;
+    let sketches = coupon_sketches(root)?;
     settings
         .regions
         .into_iter()
@@ -70,9 +75,7 @@ pub fn load(root: &Path) -> Result<Vec<Region>> {
                 [(46, 395), (26, 397)].contains(&(d.body_id, d.sketch_id)),
                 "Unexpected lettering attachment"
             );
-            let s = model["sketches"]
-                .as_array()
-                .context("Missing sketches")?
+            let s = sketches
                 .iter()
                 .find(|s| s["feature_id"] == d.sketch_id)
                 .context("Lettering profile missing")?;
@@ -80,8 +83,8 @@ pub fn load(root: &Path) -> Result<Vec<Region>> {
                 .as_f64()
                 .context("Missing lettering plane")?;
             ensure!(
-                (surface.abs() - 10.2).abs() < 1e-7,
-                "Lettering must be flush with the pocket floor"
+                (surface.abs() - CLEARANCE_PAD_SURFACE_MM).abs() < 1e-7,
+                "Lettering must be flush with the recessed clearance pad"
             );
             ensure!(
                 serde_json::from_value::<[f64; 3]>(s["basis"]["normal"].clone())? == [0., 0., 1.],
@@ -340,7 +343,8 @@ mod tests {
             assert!(
                 r.points
                     .iter()
-                    .all(|p| p[2].abs() >= 10.2 - 1e-8 && p[2].abs() <= 10.92 + 1e-8)
+                    .all(|p| p[2].abs() >= CLEARANCE_PAD_SURFACE_MM - 1e-8
+                        && p[2].abs() <= CLEARANCE_PAD_SURFACE_MM + 0.72 + 1e-8)
             );
         }
         Ok(())

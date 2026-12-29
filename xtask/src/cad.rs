@@ -142,55 +142,13 @@ impl Client {
 }
 
 fn validate_labels(model: &Value) -> Result<()> {
-    for sketch_id in [395, 397] {
-        let sketch = model["sketches"]
+    ensure!(
+        model["sketches"]
             .as_array()
             .context("Missing sketches")?
             .iter()
-            .find(|s| s["feature_id"] == sketch_id)
-            .context("Missing housing label sketch")?;
-        let points: Vec<_> = sketch["snapshot"]["entities"]
-            .as_array()
-            .context("Missing label entities")?
-            .iter()
-            .filter(|e| e[1]["type"] == "point")
-            .map(|e| &e[1]["position"])
-            .collect();
-        ensure!(!points.is_empty(), "Housing label is empty");
-        for (axis, lo, hi) in [("x", -29.9, 9.4), ("y", 152.7, 193.)] {
-            let mut coordinates = points
-                .iter()
-                .map(|p| p[axis].as_f64().context("Invalid label point"))
-                .collect::<Result<Vec<_>>>()?;
-            coordinates.sort_by(f64::total_cmp);
-            coordinates.dedup_by(|a, b| (*a - *b).abs() < 1e-6);
-            ensure!(
-                coordinates[0] >= lo && coordinates[coordinates.len() - 1] <= hi,
-                "Housing label extends beyond the pocket floor margin"
-            );
-            ensure!(
-                coordinates.windows(2).all(|p| p[1] - p[0] >= 0.799),
-                "Housing label detail is smaller than the 0.8 mm print grid"
-            );
-        }
-        ensure!(
-            (sketch["basis"]["origin"][2]
-                .as_f64()
-                .context("Missing lettering plane")?
-                .abs()
-                - 10.2)
-                .abs()
-                < 1e-7,
-            "Lettering profiles must sit on the flat pocket floor"
-        );
-    }
-    ensure!(
-        model["extrudes"]
-            .as_array()
-            .context("Missing extrudes")?
-            .iter()
-            .all(|e| e["feature_id"] != 396 && e["feature_id"] != 398),
-        "Flush lettering must not cut recesses in the housing"
+            .all(|s| s["feature_id"] != 395 && s["feature_id"] != 397),
+        "Housing lettering belongs on coupons only"
     );
     Ok(())
 }
@@ -433,16 +391,14 @@ fn validate_interference(check: &Value) -> Result<()> {
 mod tests {
     use super::*;
     #[test]
-    fn labels_keep_printable_detail_without_recesses() -> Result<()> {
+    fn housing_has_no_label_sketches() -> Result<()> {
         let entries = archive::read(&crate::root().join("garden-auger.limo"))?;
         let mut model: Value = serde_json::from_slice(&entries["model.json"])?;
         validate_labels(&model)?;
         model["sketches"]
             .as_array_mut()
             .unwrap()
-            .iter_mut()
-            .find(|e| e["feature_id"] == 395)
-            .unwrap()["basis"]["origin"][2] = json!(-10.19);
+            .push(json!({"feature_id":395}));
         assert!(validate_labels(&model).is_err());
         Ok(())
     }

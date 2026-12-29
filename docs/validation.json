@@ -1,31 +1,161 @@
 {
+  "battery_saddle_trial": {
+    "pack": "Anker Nano A1638",
+    "published_envelope_mm": [81, 50, 36],
+    "guide_opening_mm": [83, 52],
+    "lower_stl_center_xy_mm": [92, 50],
+    "attachment_patch_grid_mm": 0.25,
+    "attachment_patch_samples": 30371,
+    "samples_off_flat_face": 0,
+    "mesh": { "triangles": 156, "closed_components": 1, "flat_base_mm2": 4976 },
+    "native_slice": { "seconds": 1957, "petg_g": 16.49, "support": false, "warnings": false },
+    "pending": ["Physical pack and port fit", "Strap and fastener retention", "Grip and cable clearance", "Combined power and idle shutdown", "Loaded servo current and voltage"],
+    "sha256": {
+      "cad/anker-a1638-saddle.limo": "5ac2a29147645d27a88c2e2c01737c51207d6f9aa7c04f656379166fc564d3cc",
+      "print/trials/anker-a1638-saddle.3mf": "a9ea99ab230e8b998a435edb50148c1bcb6e8ee2e07a2df6aefe362c82c52bb6",
+      "print/trials/anker-a1638-saddle.stl": "e1e4f79506d631a7ce294bef3ef6b2e83f5bea31a4f5750b66ef088599a38196"
+    }
+  },
+  "servo_tester_tray": {
+    "board": "Yahboom YB-MFV01 single-channel PWM tester",
+    "board_outline_mm": [
+      49,
+      35
+    ],
+    "tray_mm": [
+      40,
+      50,
+      8
+    ],
+    "guide_spacing_mm": 35.8,
+    "upper_housing_stl_footprint_mm": {
+      "x": [
+        14,
+        54
+      ],
+      "y": [
+        20,
+        70
+      ],
+      "z": 20.6
+    },
+    "flat_face_samples": 32361,
+    "flat_face_misses": 0,
+    "native_slice": {
+      "seconds": 1049,
+      "petg_g": 6.15,
+      "support": false,
+      "warnings": false
+    },
+    "physical_fit_and_power_test_pending": true,
+    "sha256": {
+      "cad/servo-tester-tray.limo": "64e03c66f8b97410bf229220974cb157457f7fb55f91014f548d78d1d759fefa",
+      "print/trials/servo-tester-tray.3mf": "90f365a726a892e3e447d3e0753a5d0fe70da8e37d2d14ebbfeb8934da5d5efd",
+      "print/trials/servo-tester-tray.stl": "0fa32d4a44b0fe141fb859329ab42b3485b94cf0e70d97de20a294c00e9a8117"
+    }
+  },
+  "housing_fit_trial": {
+    "owner_feedback_2026_12_29": "Owner fully assembled the updated design. Printed lettering was difficult to use and has been removed. The plain housing and controller still need physical testing.",
+    "baseline_commit": "22b069a1848a3e78908410604920a8c55294cb16",
+    "status": "Assembled with the measured cable exit before lettering removal",
+    "reported_print_closes_with_servo_and_cable_removed": true,
+    "servo_pocket_height_mm": 20.4,
+    "servo_clearance_pad_relief_per_half_mm": 0.48,
+    "lettering_masks": 0,
+    "upper_shoulder_taper_at_servo_ears_mm": 3.0,
+    "upper_flat_base_area_retained_percent": 96.6,
+    "nominal_interference_free_pairs": 13,
+    "rear_exit_previous_mm": [6.0, 8.0],
+    "measured_flexible_cable_mm": [5.00, 1.69],
+    "rear_exit_mm": [5.4, 2.2],
+    "rear_exit_dimensions_source": "Owner caliper measurement excludes the rubber boot. The boot sits in a wider pocket inside the housing.",
+    "housing_plate": {
+      "plain": { "estimated_seconds": 13891, "filament_g": 113.73 },
+      "support_or_adhesion_paths_added": false,
+      "native_slice_warnings": false,
+      "terminal_layers_clear_at_each_exit_center": 5
+    }
+  },
+  "auger_long_anchor_trial": {
+    "base_commit": "4039873a23f3c7582f0176f79232afa5c7814ee8",
+    "cad_project": {
+      "path": "cad/auger-long-anchor.limo",
+      "sha256": "b148208f82c4d168c60e9448af1a01e3e498ccf5f8cdb7567343a8d3ad4db329"
+    },
+    "stl": {
+      "path": "print/trials/auger-long-anchor.stl",
+      "sha256": "2574d9f558e208cedeba46ffa5ed1aa4844be8dca4617d659ecc470598355478",
+      "triangles": 42962
+    },
+    "bambu_project": {
+      "path": "print/trials/auger-long-anchor.3mf",
+      "sha256": "4fa179e8580f2432ff963a89ac2a821a14e43ae851241cb21f91df2e7a61c42c",
+      "wall_loops": 3,
+      "bulk_infill": "20% gyroid",
+      "auger_reinforcement": "60% gyroid"
+    },
+    "rounded_foot_mm": [14, 22],
+    "removable_contact_mm": [6.4, 7],
+    "native_print_checks": {
+      "published_project_reslice_warnings": false,
+      "sent_job_slice_estimate_seconds": 15194,
+      "sent_job_slice_estimate_total_g": 78.55,
+      "sent_gcode_sha256": "d0b022c87d8960e00a0355f16e98077f29d7616f58a96446eb363133b03b85ea",
+      "programmed_first_layer_anchor_area_mm2": 288.6,
+      "working_flight_interface_samples": { "covered": 3766, "total": 3766 },
+      "journal_interface_samples": { "covered": 1116, "total": 1116 },
+      "support_paths_in_socket_fit_envelope": 0
+    },
+    "physical_print": {
+      "started_on": "2026-12-12",
+      "feedback_on": "2026-12-13",
+      "printer": "Bambu Lab X2D",
+      "build_plate": "Washed textured PEI",
+      "part_anchor_and_support_body": "Yellow PETG",
+      "support_interface": "Bambu Support for PLA/PETG",
+      "operator_report": "The auger printed successfully overall. The area near the support started to bend upward.",
+      "lift_measured": false,
+      "pending": ["Support adjustment and repeat PETG print", "Anchor removal and drive-end finish", "Printed adapter and bushing fit", "Drive torque and soil trial"]
+    }
+  },
   "auger_support_flats": {
     "length_mm": 240,
-    "drive_flat_depth_mm": 0.6,
-    "drive_flat_width_mm": 8.11,
+    "drive_flat_depth_at_y130_mm": 1.0,
+    "drive_flat_width_at_y130_mm": 10.39,
     "minimum_nominal_bushing_clearance_mm": 0.3,
     "assembly_pairs_without_interference": 13,
-    "mesh_triangles": 42316,
-    "mesh_sha256": "6b8581f9b34f978c0df8699e1715387a51c9cdc1da283ba7e910f920ccc584e3",
+    "mesh_triangles": 42530,
+    "mesh_sha256": "c1e9404fd1217a75f8e04e0647a2c8d83d8728ec26c1a805a3778f4915379a4e",
     "print_projects": {
       "garden-auger.3mf": {
-        "sha256": "1c57e5b738231d489d298a9936dfb8a4f912277e8b999311eb03d843686406fa",
-        "plate_total_seconds": [16022, 14922]
-      },
-      "garden-auger-single-color.3mf": {
-        "sha256": "b4c5dd47bade345a01d468284418deffb287b7ce2b58459867bc1cba19b73bde",
-        "plate_total_seconds": [13976, 14922]
+        "sha256": "22e9e03744476fff60c72eb24ce2e5cd1f2b9d68cacf38e406f06e9c4767b9d6",
+        "plate_total_seconds": [13891, 14854]
       },
       "auger-only.3mf": {
-        "sha256": "db44acf634a340508d02691527cd00d3984c0cf13f938dccc800901c5437f188",
-        "plate_total_seconds": [12746],
-        "petg_g": 87.72,
-        "support_interface_g": 2.11,
+        "sha256": "350792e583d845ef91aef6eec67cc5972eb8f50d78ceecf9a9b624579d2bf02d",
+        "plate_total_seconds": [12689],
+        "petg_g": 86.75,
+        "support_interface_g": 1.94,
         "sampled_interface_paths": {
           "journal": { "covered": 1116, "sampled": 1116 },
-          "drive_end": { "covered": 1017, "sampled": 1023 }
+          "drive_end": { "covered": 992, "sampled": 992 }
         }
       }
+    },
+    "drive_fit": {
+      "source_of_printed_peg_measurement": "Owner caliper report",
+      "printed_peg_across_flats_mm": [14.0, 12.6],
+      "adapter_model_and_manufacturing_mesh_mm": [14.0, 14.0],
+      "socket_mm_across_flats": 14.7,
+      "socket_rotation_deg": 45,
+      "socket_depth_mm": 12.4,
+      "nominal_minimum_adapter_clearance_mm": 0.35,
+      "paired_drive_flats_parallel_to_saved_bed": true,
+      "supports_start_on_build_plate_only": true,
+      "support_paths_in_socket_fit_envelope": 0,
+      "flight_flat_interface_samples_covered": 5822,
+      "flight_flat_interface_samples_total": 5822,
+      "status": "Candidate awaiting a printed fit and adhesion check"
     },
     "physical_retry_confirmed": false,
     "physical_print": {
@@ -39,7 +169,7 @@
         "status": "stopped by operator",
         "operator_report": "The print lifted from an unwashed plate."
       },
-      "cleaned_plate_retry": {
+      "cleaned_plate_retry_before_drive_fit_revision": {
         "observed_date": "2026-12-05",
         "plate_clear_on_live_camera_before_submission": true,
         "bed_leveling": "On",
@@ -184,8 +314,8 @@
   },
   "model": {
     "path": "garden-auger.limo",
-    "sha256": "0d0bd9456726f8623c6956bbba4c855b23ebc05a33d6967548f87410f113a500",
-    "feature_count": 98,
+    "sha256": "a16092db722759d61746ea041ff571ca9fc3ed34bc134ef22dbc571a65c6aad7",
+    "feature_count": 113,
     "previous_feature_count": 153,
     "retired_features_removed": 63,
     "unused_sketches_removed": 6,
@@ -369,40 +499,35 @@
     "authority": "Owner confirmation",
     "date": "2026-11-05"
   },
-  "scope": "Native named CAD, exact nominal assembly interference, locator source dimensions/native mesh sections, manifold manufacturing meshes and both plate slices. Physical matching-half fit/durability and soil trial remain pending.",
+  "scope": "Native named CAD, exact nominal assembly interference, locator source dimensions/native mesh sections, manifold manufacturing meshes and both plate slices. The owner assembled the revised design. Durability and soil testing remain pending.",
   "gallery": {
-    "source": "Current native solid_scene meshes and named_view_solution poses, with flush color masks from the saved lettering sketches; external rendering and GIF encoding",
+    "source": "Current native solid_scene meshes and named_view_solution poses, external rendering and GIF encoding",
     "native_saved_views": [
       "Complete assembly",
       "Exploded assembly",
       "Inside the housing",
-      "Lower housing labels",
-      "Upper housing labels",
       "Auger top",
       "Auger underside"
     ],
-    "print_project_sha256": "1c57e5b738231d489d298a9936dfb8a4f912277e8b999311eb03d843686406fa",
+    "print_project_sha256": "22e9e03744476fff60c72eb24ce2e5cd1f2b9d68cacf38e406f06e9c4767b9d6",
     "images": {
-      "exploded.png": "8751944b0160effd19806a1e771ba3fb1b57dfad79c87c75c7b110c7c3c12233",
-      "exploding-drive.gif": "c3cb7685ba47ffab36f2ac52df6eb0a1bb3da7accf3f754f9fa5aa5203e4af5e",
-      "housing-lower.png": "3ff45fe4b52efad9578d10429fb965a421fe28f224ee3f9d4a296f9d441b7925",
-      "housing-upper.png": "7cd1bf8b674ca6c8a71a19ee51d76e5638cff81477306f8ee37440fab5694fff",
-      "inside-labels.png": "db9bf8c6b10e4ffb321d5c97fb7843319578074506c08d8d6d4ceff38ca5bb3d",
-      "locator-layout.svg": "d4f8d55557484ea5ac2415a6f3bd2a8b60eb83b836e5043c8590e2e1470a02c0",
-      "print-plates.png": "00888ede6ff89901290ee83eb544f8ed155bada261e3f0fe47433a2d04ed378f",
-      "turntable.gif": "b619d7bae6a06cd8c8d38f567b2c001a500fbc9ffb3022e7f770cb25b415ec21",
-      "sliced-labels.png": "71b8fa6a52f7546bcb8662480933d0b62575705a667928c67da6009b6e444e44",
+      "exploded.png": "18981456085f6ff106bcebe4ada87ee3f0fb85412cbd869600309e6d0131d9d1",
+      "exploding-drive.gif": "b6fb031230d7148f4a8e22b65e19761212ca5bc4dab41a906345911a5a31ea05",
+      "housing-lower.png": "10849aa605335618afcb7cf8b89fe9ee83f068636fc00de87b399e64f9167133",
+      "housing-upper.png": "53ad511dfc4e1a7891d197e25a5265f960892fd77f8888a45d26534ded66d012",
+      "locator-layout.svg": "dbb8a704a9bf428597a47da527ec4400d55c29f6d21f453a703280c754adaa1b",
+      "print-plates.png": "7d9d997f756091de39292ca2db9b9d065907cda8a4a4139788f425bc46c4eb54",
+      "turntable.gif": "fe87b29ebb1c84be7ed605d42a745d123539dfaf5771dd7ccd58b32de2393ce6",
       "same-color-lettering.png": "bede0bb7f959d57023abc905c77c223dd030ad926a0c1a4c74209700eb127eda",
-      "single-color-housing-labels.png": "7bd70240505dda816e26d7b0bd09137a92d0fa270b73a4be5a0b213cc1b8f4ba",
-      "auger-240.png": "92a558f408d03e51fab245e4bc5a19f1ddaf03fe196d520216e650362b4b7e95",
+      "auger-240.png": "9d4a6429ae8788a02de806168830defb842470c68f23cc37dd8e891dac31672d",
       "auger-infill.svg": "88fadb52a545920887679e96648764d23a90e60c4af891fb64af142ffaf3ccd8",
       "torque-paths.svg": "ff7fa244892394ff512d775efb3ede4118ae9e797c27c0c5e4f3053a65b54c7e"
     },
     "lettering_configuration_sha256": "922a7b0d78bc01ddc3d32495e9cc019d6762ae64557b31aef9bfb9156e0e499e",
-    "gallery_stills_and_sampled_frames_visually_reviewed": true,
+    "housing_and_print_plate_stills_visually_reviewed": true,
     "rendering_preserves_source_model": true,
-    "plate_image_update": "Print plate image refreshed from native slices of the paired drive flats revision",
-    "model_sha256": "1cb703fee9f9fa7dfac145d74c049fe8bf61b7747bd42f7c2d9445f8e80b8331"
+    "plate_image_update": "Print plate image refreshed from the housing and drive fit revision",
+    "model_sha256": "b204af1f2e1c051a16570034a4ed66f4f38022300d6ce2e1bbf2c1405245b87d"
   },
   "tooling": {
     "implementation": "Rust cargo xtask; no Python runtime",
