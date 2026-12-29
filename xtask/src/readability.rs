@@ -490,10 +490,8 @@ pub fn run(root: &Path, options: &Options) -> Result<()> {
         )?);
     }
     let source = archive::read(&root.join("garden-auger.limo"))?;
-    let original: Value = serde_json::from_slice(&source["model.json"])?;
-    let template = original["sketches"]
-        .as_array()
-        .unwrap()
+    let sketches = lettering::coupon_sketches(root)?;
+    let template = sketches
         .iter()
         .find(|s| s["feature_id"] == 395)
         .context("Label sketch template missing")?;

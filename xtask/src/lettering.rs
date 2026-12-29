@@ -1,4 +1,3 @@
-use crate::archive;
 use anyhow::{Context, Result, ensure};
 use serde::Deserialize;
 use serde_json::Value;
@@ -47,6 +46,12 @@ struct Definition {
     sketch_id: u64,
 }
 
+pub fn coupon_sketches(root: &Path) -> Result<Vec<Value>> {
+    Ok(serde_json::from_slice(&fs::read(
+        root.join("experiments/lettering-sketches.json"),
+    )?)?)
+}
+
 pub fn load(root: &Path) -> Result<Vec<Region>> {
     let settings: Settings = serde_json::from_slice(&fs::read(root.join("print/lettering.json"))?)?;
     ensure!(
@@ -61,8 +66,7 @@ pub fn load(root: &Path) -> Result<Vec<Region>> {
         settings.regions.len() == 2,
         "Both housing lettering regions are required"
     );
-    let entries = archive::read(&root.join("garden-auger.limo"))?;
-    let model: Value = serde_json::from_slice(archive::required(&entries, "model.json")?)?;
+    let sketches = coupon_sketches(root)?;
     settings
         .regions
         .into_iter()
@@ -71,9 +75,7 @@ pub fn load(root: &Path) -> Result<Vec<Region>> {
                 [(46, 395), (26, 397)].contains(&(d.body_id, d.sketch_id)),
                 "Unexpected lettering attachment"
             );
-            let s = model["sketches"]
-                .as_array()
-                .context("Missing sketches")?
+            let s = sketches
                 .iter()
                 .find(|s| s["feature_id"] == d.sketch_id)
                 .context("Lettering profile missing")?;

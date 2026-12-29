@@ -17,7 +17,7 @@ pub struct Options {
     pub executable: Option<PathBuf>,
     #[arg(long, default_value = ".build/long-auger")]
     pub evidence: PathBuf,
-    /// Replace the model, auger STL and all three print-project meshes after native validation.
+    /// Replace the model, auger STL and both print-project meshes after native validation.
     #[arg(long)]
     pub install: bool,
 }
@@ -37,11 +37,7 @@ const PILOT_BEVEL_LENGTH: f64 = 9.;
 const PILOT_BLEND_LENGTH: f64 = 17.2;
 const PILOT_BEVELS: [&str; 2] = ["Upper pilot bevel", "Lower pilot bevel"];
 const STANDALONE_PROJECT: &str = "print/auger-only.3mf";
-const PRINT_PROJECTS: [&str; 3] = [
-    "print/garden-auger.3mf",
-    "print/garden-auger-single-color.3mf",
-    STANDALONE_PROJECT,
-];
+const PRINT_PROJECTS: [&str; 2] = ["print/garden-auger.3mf", STANDALONE_PROJECT];
 
 fn flight_start(length: f64) -> f64 {
     -(length - OLD_LENGTH) - 0.9

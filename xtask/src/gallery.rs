@@ -53,7 +53,6 @@ struct Assembly {
     scene: Scene,
     base: BTreeMap<u64, Pose>,
     exploded: BTreeMap<u64, Pose>,
-    paint: Vec<crate::lettering::Region>,
 }
 
 fn add(a: V3, b: V3) -> V3 {
@@ -94,31 +93,6 @@ fn color(id: u64) -> Result<[u8; 3]> {
 }
 
 impl Assembly {
-    fn lettering(&self, id: u64) -> Vec<Geometry> {
-        self.paint
-            .iter()
-            .filter(|p| p.body_id == id)
-            .map(|p| Geometry {
-                // Rendering bias only; manufacturing masks end exactly at the floor.
-                points: p
-                    .points
-                    .iter()
-                    .map(|q| [q[0], q[1], q[2] - p.surface.signum() * 1e-4])
-                    .collect(),
-                faces: p
-                    .faces
-                    .iter()
-                    .filter(|f| f.iter().all(|&i| (p.points[i][2] - p.surface).abs() < 1e-7))
-                    .copied()
-                    .collect(),
-                color: if p.filament == 1 {
-                    [239, 184, 46]
-                } else {
-                    [163, 173, 187]
-                },
-            })
-            .collect()
-    }
     fn poses(solution: &Value) -> Result<BTreeMap<u64, Pose>> {
         ensure!(solution["solved"] == true, "Named view is not solved");
         let poses: Vec<Pose> = serde_json::from_value(solution["body_poses"].clone())?;
@@ -175,15 +149,6 @@ impl Assembly {
                     .collect(),
                 color: color(body.id)?,
             });
-            for mut paint in self.lettering(body.id) {
-                for p in &mut paint.points {
-                    *p = add(
-                        add(rotate(*p, pose.rotation), pose.translation),
-                        scale(sub(exploded.translation, pose.translation), amount),
-                    );
-                }
-                result.push(paint);
-            }
         }
         Ok(result)
     }
@@ -512,89 +477,6 @@ fn exploded(assembly: &Assembly, text: &Text) -> Result<RgbImage> {
     Ok(image)
 }
 
-fn labels(assembly: &Assembly, text: &Text) -> Result<RgbImage> {
-    let mut sheet = RgbImage::from_pixel(1600, 720, Rgb(BACK));
-    for (i, (id, label, lo, hi)) in [
-        (46, "Lower housing", [-31., 164., -11.4], [13., 193., -9.8]),
-        (26, "Upper housing", [-31., 164., 9.8], [13., 193., 11.4]),
-    ]
-    .into_iter()
-    .enumerate()
-    {
-        let body = assembly
-            .scene
-            .bodies
-            .iter()
-            .find(|b| b.id == id)
-            .context("Label body missing")?;
-        let mut sources = vec![Geometry {
-            points: body.mesh.positions.as_chunks::<3>().0.to_vec(),
-            faces: body.mesh.indices.as_chunks::<3>().0.to_vec(),
-            color: color(id)?,
-        }];
-        sources.extend(assembly.lettering(id));
-        let mut geometry = Vec::new();
-        for source in sources {
-            let mut points = Vec::new();
-            let mut faces = Vec::new();
-            for f in source.faces {
-                let polygon = clip_triangle(f.map(|i| source.points[i]), lo, hi);
-                if polygon.len() < 3 {
-                    continue;
-                }
-                let first = points.len();
-                points.extend(polygon);
-                for i in first + 1..points.len() - 1 {
-                    faces.push([first, i, i + 1]);
-                }
-            }
-            ensure!(!faces.is_empty(), "Flush label crop empty: {label}");
-            if id == 26 {
-                for p in &mut points {
-                    *p = [-p[0], p[1], -p[2]];
-                }
-            }
-            geometry.push(Geometry {
-                points,
-                faces,
-                color: source.color,
-            });
-        }
-        let mut bounds = [[f64::INFINITY; 3], [f64::NEG_INFINITY; 3]];
-        for g in &geometry {
-            for tri in &g.faces {
-                for idx in tri {
-                    for (a, &value) in g.points[*idx].iter().enumerate() {
-                        bounds[0][a] = bounds[0][a].min(value);
-                        bounds[1][a] = bounds[1][a].max(value);
-                    }
-                }
-            }
-        }
-        let target = scale(add(bounds[0], bounds[1]), 0.5);
-        let mut camera = Camera::new((760, 550), -83.66, 69.3, target, 1.);
-        let (mut sx, mut sy) = (0_f64, 0_f64);
-        for p in geometry.iter().flat_map(|g| &g.points) {
-            let q = camera.project(*p);
-            sx = sx.max((q[0] - 380.).abs());
-            sy = sy.max((q[1] - 275.).abs());
-        }
-        camera.scale = (335. / sx).min(230. / sy);
-        let image = render(&geometry, &camera);
-        imageops::replace(&mut sheet, &image, 20 + i as i64 * 800, 95);
-        text.draw(&mut sheet, label, 35 + i as i32 * 800, 25, 30., INK);
-    }
-    text.draw(
-        &mut sheet,
-        "Flush PETG color regions: part IDs, screw sizes and insert details",
-        35,
-        665,
-        24.,
-        INK,
-    );
-    Ok(sheet)
-}
-
 fn housing(assembly: &Assembly, text: &Text, id: u64) -> Result<RgbImage> {
     let body = assembly
         .scene
@@ -624,20 +506,11 @@ fn housing(assembly: &Assembly, text: &Text, id: u64) -> Result<RgbImage> {
         sy = sy.max((q[1] - 450.).abs());
     }
     camera.scale = (640. / sx).min(330. / sy);
-    let mut geometry = vec![Geometry {
+    let geometry = vec![Geometry {
         points,
         faces: body.mesh.indices.as_chunks::<3>().0.to_vec(),
         color: color(id)?,
     }];
-    let mut paint = assembly.lettering(id);
-    if id == 26 {
-        for g in &mut paint {
-            for p in &mut g.points {
-                *p = [-p[0], p[1], -p[2]];
-            }
-        }
-    }
-    geometry.extend(paint);
     let mut image = render(&geometry, &camera);
     text.draw(
         &mut image,
@@ -1099,7 +972,6 @@ pub fn run(root: &Path, options: &Options) -> Result<()> {
         scene,
         base,
         exploded: exploded_poses,
-        paint: crate::lettering::load(root)?,
     };
     drop(client);
     fs::create_dir_all(&options.evidence)?;
@@ -1118,7 +990,6 @@ pub fn run(root: &Path, options: &Options) -> Result<()> {
     let stage = tempfile::tempdir_in(&options.evidence)?;
     exploded(&assembly, &text)?.save(stage.path().join("exploded.png"))?;
     auger_review(&assembly, &text)?.save(stage.path().join("auger-240.png"))?;
-    labels(&assembly, &text)?.save(stage.path().join("inside-labels.png"))?;
     housing(&assembly, &text, 46)?.save(stage.path().join("housing-lower.png"))?;
     housing(&assembly, &text, 26)?.save(stage.path().join("housing-upper.png"))?;
     let model = archive::read(&root.join("garden-auger.limo"))?;
@@ -1138,7 +1009,6 @@ pub fn run(root: &Path, options: &Options) -> Result<()> {
     for name in [
         "exploded.png",
         "auger-240.png",
-        "inside-labels.png",
         "print-plates.png",
         "housing-lower.png",
         "housing-upper.png",
@@ -1154,7 +1024,7 @@ pub fn run(root: &Path, options: &Options) -> Result<()> {
         temp.as_file().sync_all()?;
         temp.persist(output.join(name)).map_err(|e| e.error)?;
     }
-    let manifest = json!({"renderer":"Rust cargo xtask gallery","source":"Current native solid_scene meshes and named_view_solution poses, with flush color masks from the saved lettering sketches; external rendering and GIF encoding","model_sha256":archive::sha(&fs::read(root.join("garden-auger.limo"))?),"print_sha256":archive::sha(&fs::read(root.join("print/garden-auger.3mf"))?),"lettering_sha256":archive::sha(&fs::read(root.join("print/lettering.json"))?),"frames_per_animation":FRAMES,"images":hashes});
+    let manifest = json!({"renderer":"Rust cargo xtask gallery","source":"Current native solid_scene meshes and named_view_solution poses, external rendering and GIF encoding","model_sha256":archive::sha(&fs::read(root.join("garden-auger.limo"))?),"print_sha256":archive::sha(&fs::read(root.join("print/garden-auger.3mf"))?),"frames_per_animation":FRAMES,"images":hashes});
     fs::write(
         options.evidence.join("manifest.json"),
         serde_json::to_vec_pretty(&manifest)?,

@@ -2,6 +2,8 @@
 
 The five printed parts are the upper housing, lower housing with both grips, auger with rotating shield, servo adapter and PLA bushing. Open `garden-auger.limo` for the complete assembly and named feature history. The purchased servo is a reference envelope, not a printable part.
 
+The interior renders below show the earlier lettering experiment. The current housing prints plain.
+
 ![Lower housing interior](images/housing-lower.png)
 
 ![Upper housing interior](images/housing-upper.png)
@@ -24,15 +26,23 @@ The owner measured 27 mm from rear case face to rear-facing mounting-ear undersi
 
 ![Upper mating face and locator clearances](images/locator-layout.svg)
 
-The first zero-clearance print was too tight. The owner selected the three-notch 4.70 mm pin after printing the fit coupons. The housing used for the fit report closes fully with the servo and cable removed. Check full closure with the servo and cable installed in the revised housing. Locator centres and upper sockets match revision 194ccec, so the new lower half is intended to mate with that upper half. Earlier locator layouts remain incompatible.
+The first zero-clearance print was too tight. The owner selected the three-notch 4.70 mm pin after printing the fit coupons. The housing used for the fit report closes fully with the servo and cable removed. The owner fully assembled the updated design before the lettering was removed. Locator centres and upper sockets match revision 194ccec, so the new lower half is intended to mate with that upper half. Earlier locator layouts remain incompatible.
 
 Install the heat-set inserts before closing the housing. Assemble the proven servo adapter with its compatible center screw, engage the square drive, place the bushing around the auger journal and seat the mechanism in the lower half. Lay the flexible cable flat in the 5.4 × 2.2 mm split rear exit with its connector outside. The measured cable is 5.00 × 1.69 mm. The rubber boot and the bend sit in the wider pocket inside the housing. Check that the case closes around the cable without pinching before tightening the four screw joints. The clamshell holds the servo by its mounting ears.
 
-Part IDs GA-HL-01 and GA-HU-01 identify the housing halves. Each lettering pad sits 0.48 mm below the surrounding servo pocket floor. The 5.6 mm capitals and 0.8 mm strokes share the pad's flat surface and use 0.72 mm deep color masks. Both lettering and housing use PETG. The relief gives raised extrusion room beneath the servo.
+## Servo control and power
 
-The saved 3MF includes the color assignments; STLs contain solid geometry without lettering. In Bambu Studio, the two named **flush PETG lettering** regions select filament3. The [single-color print project](../print/garden-auger-single-color.3mf) uses filament1 and a concentric surface pattern within the letters. This keeps their outlines in the sliced paths at the same nominal surface height. It replaces the plain same-color mask that Bambu merged away. Texture gives less contrast than a second PETG color; physical readability remains a print check.
+The reference [INJORA INJS035-360](https://www.injora.com/products/injora-injs035-360-35kg-waterproof-digital-servo-360-steering-winch-wheel-for-rc) turns slowly. INJORA lists 61 rpm at 6 V and a 4.8 to 6.0 V supply range. Check the marking on your servo before wiring it.
 
-![Single-color lettering paths retained on both housing halves](images/single-color-housing-labels.png)
+A [Yahboom single-channel PWM tester](https://category.yahboom.net/products/single-servo-board) has a manual knob and a Micro-USB input. [Find the single-channel version on Amazon](https://www.amazon.com/s?k=Yahboom+single+channel+PWM+servo+tester+Micro+USB). The [eight-channel version on Amazon](https://www.amazon.com/dp/B0973CWG2N) is another bench option, but this auger only needs one channel. The single-channel board is the candidate for a compact mount. Its current capacity under digging loads still needs verification.
+
+1. With power disconnected, route the lead through the rear slot. Connect the signal wire to the tester's signal pin and the ground wire to the common ground. Check the pin markings first.
+2. For a separate servo supply, use a breakout harness. Connect servo positive directly to a switched, regulated 5 V supply and servo ground to its return. Tie that return to tester ground. Keep servo positive isolated from the tester's positive pin. Power the tester by Micro-USB and leave its battery input disconnected.
+3. Test with the auger detached. Select manual mode, start at center and adjust until the shaft stops. Turn a little each way to confirm direction, then mark neutral. Disconnect power before fitting the auger. Keep the power switch within reach and switch off immediately if the auger jams.
+
+A portable setup needs a battery with a regulated output and wiring rated for the servo's peak current. Confirm the stall current and regulator capacity before digging. A two-cell lithium pack wired directly to this servo exceeds its voltage rating. Test any USB power bank for shutdown at idle and voltage drop under load. [Servo power and signal basics](https://www.pololu.com/blog/16/electrical-characteristics-of-servos-and-introduction-to-the-servo-control-interface) and [Continuous rotation control](https://www.pololu.com/blog/24/continuous-rotation-servos-and-multi-turn-servos)
+
+## Auger
 
 The auger is 240 mm overall. The short chisel pilot has a 6.8 mm wide, 2.8 mm thick contact face. Two bevels back it with a widening shoulder that merges into the core and first flight. The flight then opens to 31 mm over its 14 mm entry ramp and grows gently to 34 mm. Pitch is 24 mm. The flight edge thickens from 2.0 to 3.2 mm along the entry, with a 6.4 mm root.
 
@@ -50,8 +60,6 @@ The load path is illustrated in the [reinforcement section from the earlier flig
 
 ![Actual auger layer paths: walls, gyroid bulk and contained solid zones](images/auger-infill.svg)
 
-![Actual Bambu yellow and gray extrusion paths through the flush lettering](images/sliced-labels.png)
-
 ![Finished underside](images/underside.png)
 
-Check the revised print for full seam closure, free auger rotation, cable routing, label readability, hand comfort and fastener retention. Existing open project issues track those physical checks.
+Check the revised print for full seam closure, free auger rotation, cable routing, hand comfort and fastener retention. Existing open project issues track those physical checks.

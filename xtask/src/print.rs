@@ -48,9 +48,6 @@ pub struct Options {
     /// Slice the same parts with only the global strength settings. Requires --output.
     #[arg(long, requires = "output")]
     pub no_reinforcement: bool,
-    /// Use textured lettering and default to the single-color print project.
-    #[arg(long)]
-    pub single_color_lettering: bool,
     #[arg(long, default_value = ".build/print")]
     pub evidence: PathBuf,
 }
@@ -59,8 +56,6 @@ pub struct Options {
 pub struct Spec {
     #[serde(skip)]
     pub materials: Option<crate::materials::Materials>,
-    #[serde(skip)]
-    pub paint: Vec<crate::lettering::Region>,
     pub minimum_surface_clearance_mm: f64,
     pub global: BTreeMap<String, String>,
     pub local: BTreeMap<String, String>,
@@ -71,7 +66,6 @@ pub struct Spec {
 
 pub(crate) fn load_spec(root: &Path) -> Result<Spec> {
     let mut spec: Spec = serde_json::from_slice(&fs::read(root.join("print/reinforcement.json"))?)?;
-    spec.paint = crate::lettering::load(root)?;
     spec.materials = Some(crate::materials::Materials::load(root)?);
     Ok(spec)
 }
@@ -259,46 +253,6 @@ pub fn build(mut entries: Entries, spec: &Spec) -> Result<Entries> {
         )
         .with_context(|| format!("Invalid reinforcement region: {}", zone.name))?;
         regions.push((&zone.part, &zone.name, modifier, spec.local.clone()));
-    }
-    let settings: Value = serde_json::from_slice(archive::required(&entries, SETTINGS)?)?;
-    for paint in &spec.paint {
-        ensure!(
-            settings["filament_type"][paint.filament - 1] == "PETG",
-            "Flush lettering must use PETG"
-        );
-        let (_, id, offset) = normals
-            .get(&paint.part)
-            .context("Lettering parent missing")?;
-        let points: Vec<_> = paint
-            .points
-            .iter()
-            .map(|p| std::array::from_fn(|i| p[i] - offset[i]))
-            .collect();
-        for p in &points {
-            let surface = paint.surface - offset[2];
-            let inward = paint.surface.signum();
-            let mut inside = *p;
-            inside[2] += inward * 1e-4;
-            ensure!(
-                normal_meshes[id].contains(inside),
-                "Lettering extends outside its solid parent"
-            );
-            let mut outside = *p;
-            outside[2] = surface - inward * 1e-4;
-            ensure!(
-                !normal_meshes[id].contains(outside),
-                "Lettering is not on a flush pocket floor"
-            );
-        }
-        regions.push((
-            &paint.part,
-            &paint.name,
-            containment::Mesh {
-                points,
-                faces: paint.faces.clone(),
-            },
-            crate::lettering::print_settings(paint.filament),
-        ));
     }
     for (i, (parent, name, modifier, settings)) in regions.into_iter().enumerate() {
         let number = (101 + i).to_string();
@@ -545,21 +499,12 @@ fn output_path(root: &Path, options: &Options) -> Result<PathBuf> {
         !options.no_reinforcement,
         "--no-reinforcement requires --output"
     );
-    Ok(root.join(if options.single_color_lettering {
-        "print/garden-auger-single-color.3mf"
-    } else {
-        "print/garden-auger.3mf"
-    }))
+    Ok(root.join("print/garden-auger.3mf"))
 }
 
 pub fn run(root: &Path, options: &Options) -> Result<()> {
     let output = output_path(root, options)?;
     let mut spec = load_spec(root)?;
-    if options.single_color_lettering {
-        for paint in &mut spec.paint {
-            paint.filament = 1;
-        }
-    }
     if options.no_reinforcement {
         spec.zones.clear();
     }
@@ -710,10 +655,7 @@ fn validate_slice(sliced: &Entries, native: &Value, spec: &Spec) -> Result<Value
         .flat_map(|n| &n.children)
         .filter(|n| n.is("part") && n.attrs.get("subtype").is_some_and(|s| s == "modifier_part"))
         .collect();
-    ensure!(
-        mods.len() == spec.zones.len() + spec.paint.len(),
-        "Modifier count changed"
-    );
+    ensure!(mods.len() == spec.zones.len(), "Modifier count changed");
     let names: BTreeSet<_> = mods
         .iter()
         .map(|n| {
@@ -724,27 +666,12 @@ fn validate_slice(sliced: &Entries, native: &Value, spec: &Spec) -> Result<Value
         })
         .collect::<Result<_>>()?;
     ensure!(
-        names
-            == spec
-                .zones
-                .iter()
-                .map(|z| z.name.clone())
-                .chain(spec.paint.iter().map(|p| p.name.clone()))
-                .collect(),
+        names == spec.zones.iter().map(|z| z.name.clone()).collect(),
         "Modifier names changed"
     );
     for part in &mods {
         let settings = part.metadata();
-        let expected = if let Some(p) = spec
-            .paint
-            .iter()
-            .find(|p| settings.get("name") == Some(&p.name))
-        {
-            crate::lettering::print_settings(p.filament)
-        } else {
-            spec.local.clone()
-        };
-        for (k, v) in &expected {
+        for (k, v) in &spec.local {
             ensure!(settings.get(k) == Some(v), "Modifier {k} changed");
         }
     }
@@ -767,29 +694,20 @@ fn validate_slice(sliced: &Entries, native: &Value, spec: &Spec) -> Result<Value
             &format!("Metadata/plate_{i}.gcode"),
         )?)?;
         validate_gcode(code, &expected, i == 2)?;
-        material_paths.push(materials.validate_paths(code, &expected, &spec.paint)?);
+        material_paths.push(materials.validate_paths(code, &expected, &[])?);
     }
     ensure!(
         seconds.is_finite() && seconds > 0. && grams.is_finite() && grams > 0.,
         "Invalid native estimates"
     );
-    if spec.paint.iter().any(|p| p.filament == 3) {
-        ensure!(
-            plates[0]["filaments"].as_array().is_some_and(|f| f
-                .iter()
-                .any(|f| f["id"] == 3 && f["main_used_g"].as_f64().is_some_and(|g| g > 0.))),
-            "No gray PETG lettering was sliced on the housing plate"
-        );
-    } else if !spec.paint.is_empty() {
-        ensure!(
-            plates[0]["filaments"]
-                .as_array()
-                .is_some_and(|f| !f.is_empty() && f.iter().all(|f| f["id"] == 1)),
-            "Single-color housing plate must use only its base PETG"
-        );
-    }
+    ensure!(
+        plates[0]["filaments"]
+            .as_array()
+            .is_some_and(|f| !f.is_empty() && f.iter().all(|f| f["id"] == 1)),
+        "Single-color housing plate must use only its base PETG"
+    );
     Ok(
-        json!({"seconds":seconds,"grams":grams,"reinforcement_regions":spec.zones.len(),"color_regions":spec.paint.len(),"material_paths":material_paths,"printer_command_sent":false}),
+        json!({"seconds":seconds,"grams":grams,"reinforcement_regions":spec.zones.len(),"color_regions":0,"material_paths":material_paths,"printer_command_sent":false}),
     )
 }
 
@@ -928,7 +846,7 @@ mod tests {
         Ok(())
     }
     #[test]
-    fn reinforcement_cannot_change_walls_or_surfaces_and_baseline_keeps_lettering() -> Result<()> {
+    fn reinforcement_only_changes_infill_and_baseline_has_no_modifiers() -> Result<()> {
         let mut spec = spec();
         for key in [
             "wall_loops",
@@ -942,9 +860,6 @@ mod tests {
             spec.local.remove(key);
         }
         spec.zones.clear();
-        for paint in &mut spec.paint {
-            paint.filament = 1;
-        }
         let source = archive::read(&crate::root().join("print/garden-auger.3mf"))?;
         let baseline = build(source.clone(), &spec)?;
         let config = xml::parse(&baseline[CONFIG])?;
@@ -960,21 +875,7 @@ mod tests {
                         .is_some_and(|value| value == "modifier_part")
             })
             .collect();
-        assert_eq!(parts.len(), 2);
-        for part in parts {
-            let meta = part.metadata();
-            assert!(matches!(
-                meta.get("extruder").map(String::as_str),
-                Some("1" | "3")
-            ));
-            assert!(!meta.contains_key("sparse_infill_density"));
-            assert_eq!(
-                meta.get("top_surface_pattern").map(String::as_str),
-                Some("concentric")
-            );
-            assert!(!meta.contains_key("wall_loops"));
-            assert!(!meta.contains_key("top_shell_layers"));
-        }
+        assert!(parts.is_empty());
         for (path, data) in source
             .iter()
             .filter(|(path, _)| path.starts_with("3D/Objects/") && path.as_str() != MODIFIERS)
@@ -1016,7 +917,7 @@ mod tests {
             doc.descendants()
                 .filter(|n| n.attribute((PRODUCTION, "path")) == Some(&format!("/{MODIFIERS}")))
                 .count(),
-            spec().zones.len() + spec().paint.len()
+            spec().zones.len()
         );
         Ok(())
     }
@@ -1062,7 +963,7 @@ mod tests {
     }
 
     #[test]
-    fn rebuild_outputs_keep_print_variants_separate() -> Result<()> {
+    fn baseline_requires_separate_output() -> Result<()> {
         let root = Path::new("project");
         let mut options = Options {
             source: None,
@@ -1070,17 +971,11 @@ mod tests {
             slicer: None,
             reuse_slice: None,
             no_reinforcement: false,
-            single_color_lettering: false,
             evidence: PathBuf::new(),
         };
         assert_eq!(
             output_path(root, &options)?,
             root.join("print/garden-auger.3mf")
-        );
-        options.single_color_lettering = true;
-        assert_eq!(
-            output_path(root, &options)?,
-            root.join("print/garden-auger-single-color.3mf")
         );
         options.no_reinforcement = true;
         assert!(output_path(root, &options).is_err());
@@ -1137,7 +1032,7 @@ mod tests {
                 .descendants()
                 .filter(|n| n.attribute((PRODUCTION, "path")) == Some(&format!("/{MODIFIERS}")))
                 .collect();
-            assert_eq!(modifiers.len(), spec().zones.len() + spec().paint.len());
+            assert_eq!(modifiers.len(), spec().zones.len());
             assert!(
                 modifiers
                     .iter()
@@ -1260,7 +1155,6 @@ mod tests {
             slicer: Some(lane.path().join("missing-slicer")),
             reuse_slice: None,
             no_reinforcement: false,
-            single_color_lettering: false,
             evidence: lane.path().join("evidence"),
         };
         assert!(run(&crate::root(), &options).is_err());

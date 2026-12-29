@@ -1,11 +1,12 @@
 {
   "housing_fit_trial": {
+    "owner_feedback_2026_12_29": "Owner fully assembled the updated design. Printed lettering was difficult to use and has been removed. The plain housing and controller still need physical testing.",
     "baseline_commit": "22b069a1848a3e78908410604920a8c55294cb16",
-    "status": "Measured-cable revision awaiting printed fit and assembled closure",
+    "status": "Assembled with the measured cable exit before lettering removal",
     "reported_print_closes_with_servo_and_cable_removed": true,
     "servo_pocket_height_mm": 20.4,
-    "lettering_pad_relief_per_half_mm": 0.48,
-    "lettering_mask_depth_mm": 0.72,
+    "servo_clearance_pad_relief_per_half_mm": 0.48,
+    "lettering_masks": 0,
     "upper_shoulder_taper_at_servo_ears_mm": 3.0,
     "upper_flat_base_area_retained_percent": 96.6,
     "nominal_interference_free_pairs": 13,
@@ -14,8 +15,7 @@
     "rear_exit_mm": [5.4, 2.2],
     "rear_exit_dimensions_source": "Owner caliper measurement excludes the rubber boot. The boot sits in a wider pocket inside the housing.",
     "housing_plate": {
-      "contrast": { "estimated_seconds": 15427, "filament_g": 119.90 },
-      "single_color": { "estimated_seconds": 14024, "filament_g": 113.72 },
+      "plain": { "estimated_seconds": 13891, "filament_g": 113.73 },
       "support_or_adhesion_paths_added": false,
       "native_slice_warnings": false,
       "terminal_layers_clear_at_each_exit_center": 5
@@ -25,7 +25,7 @@
     "base_commit": "4039873a23f3c7582f0176f79232afa5c7814ee8",
     "cad_project": {
       "path": "cad/auger-long-anchor.limo",
-      "sha256": "4227727affc20a22e8443539170617e01a538c8d200c263e1f6608ceed314063"
+      "sha256": "b148208f82c4d168c60e9448af1a01e3e498ccf5f8cdb7567343a8d3ad4db329"
     },
     "stl": {
       "path": "print/trials/auger-long-anchor.stl",
@@ -73,12 +73,8 @@
     "mesh_sha256": "c1e9404fd1217a75f8e04e0647a2c8d83d8728ec26c1a805a3778f4915379a4e",
     "print_projects": {
       "garden-auger.3mf": {
-        "sha256": "dcc4ab0bca70d64d1e2b0bedcb9ec79ccc98221b4e381a59a21bec9c725abfa4",
-        "plate_total_seconds": [15427, 14854]
-      },
-      "garden-auger-single-color.3mf": {
-        "sha256": "9e5060d47916a2a8c938b0636688a2e04aa529c24693daabce1d07e9268eac31",
-        "plate_total_seconds": [14024, 14854]
+        "sha256": "22e9e03744476fff60c72eb24ce2e5cd1f2b9d68cacf38e406f06e9c4767b9d6",
+        "plate_total_seconds": [13891, 14854]
       },
       "auger-only.3mf": {
         "sha256": "350792e583d845ef91aef6eec67cc5972eb8f50d78ceecf9a9b624579d2bf02d",
@@ -263,8 +259,8 @@
   },
   "model": {
     "path": "garden-auger.limo",
-    "sha256": "0d0bd9456726f8623c6956bbba4c855b23ebc05a33d6967548f87410f113a500",
-    "feature_count": 115,
+    "sha256": "a16092db722759d61746ea041ff571ca9fc3ed34bc134ef22dbc571a65c6aad7",
+    "feature_count": 113,
     "previous_feature_count": 153,
     "retired_features_removed": 63,
     "unused_sketches_removed": 6,
@@ -448,31 +444,26 @@
     "authority": "Owner confirmation",
     "date": "2026-11-05"
   },
-  "scope": "Native named CAD, exact nominal assembly interference, locator source dimensions/native mesh sections, manifold manufacturing meshes and both plate slices. Physical matching-half fit/durability and soil trial remain pending.",
+  "scope": "Native named CAD, exact nominal assembly interference, locator source dimensions/native mesh sections, manifold manufacturing meshes and both plate slices. The owner assembled the revised design. Durability and soil testing remain pending.",
   "gallery": {
-    "source": "Current native solid_scene meshes and named_view_solution poses, with flush color masks from the saved lettering sketches; external rendering and GIF encoding",
+    "source": "Assembly illustrations show the earlier lettered prototype. The plate image uses the plain housing slice.",
     "native_saved_views": [
       "Complete assembly",
       "Exploded assembly",
       "Inside the housing",
-      "Lower housing labels",
-      "Upper housing labels",
       "Auger top",
       "Auger underside"
     ],
-    "print_project_sha256": "dcc4ab0bca70d64d1e2b0bedcb9ec79ccc98221b4e381a59a21bec9c725abfa4",
+    "print_project_sha256": "22e9e03744476fff60c72eb24ce2e5cd1f2b9d68cacf38e406f06e9c4767b9d6",
     "images": {
       "exploded.png": "94a5c0a0eac8328e02dda57e7d1ad64f4818f78deb2409afc135724a16e9c8c9",
       "exploding-drive.gif": "f8262dd194a9808448ac5c3af299821eaa1b74224ccd898eece2498774769625",
       "housing-lower.png": "8139a410014e5804ce2e73805e6fbff94651bd2bd375a5388ed234b47c73d6c7",
       "housing-upper.png": "7f45895c6a44704a4cebf36d5ac65295df1f27b1f6634151150384a926bae115",
-      "inside-labels.png": "bc259c288a125cf5130c16dc353f2f0b9bd1ba879775028fad524bb8992a74f1",
       "locator-layout.svg": "dbb8a704a9bf428597a47da527ec4400d55c29f6d21f453a703280c754adaa1b",
-      "print-plates.png": "428a4ed369a7a4f130c2c0175d862664e0ffb45c21c3f6ea865e62e0a87d8c3d",
+      "print-plates.png": "7d9d997f756091de39292ca2db9b9d065907cda8a4a4139788f425bc46c4eb54",
       "turntable.gif": "fe87b29ebb1c84be7ed605d42a745d123539dfaf5771dd7ccd58b32de2393ce6",
-      "sliced-labels.png": "71b8fa6a52f7546bcb8662480933d0b62575705a667928c67da6009b6e444e44",
       "same-color-lettering.png": "bede0bb7f959d57023abc905c77c223dd030ad926a0c1a4c74209700eb127eda",
-      "single-color-housing-labels.png": "7bd70240505dda816e26d7b0bd09137a92d0fa270b73a4be5a0b213cc1b8f4ba",
       "auger-240.png": "9d4a6429ae8788a02de806168830defb842470c68f23cc37dd8e891dac31672d",
       "auger-infill.svg": "88fadb52a545920887679e96648764d23a90e60c4af891fb64af142ffaf3ccd8",
       "torque-paths.svg": "ff7fa244892394ff512d775efb3ede4118ae9e797c27c0c5e4f3053a65b54c7e"
