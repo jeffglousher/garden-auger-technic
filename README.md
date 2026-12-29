@@ -16,6 +16,8 @@ A printable garden auger driven by a continuous-rotation servo. The two-piece ho
 
 A manual PWM servo tester gives you a knob for forward, stop and reverse. The optional [tester tray](print/trials/servo-tester-tray.3mf) holds a Yahboom single-channel tester on the upper housing. Start with the [wiring and power guide](docs/assembly.md#servo-control-and-power) before connecting a battery.
 
+The optional [Anker Nano A1638 saddle](print/trials/anker-a1638-saddle.3mf) carries a power bank under the lower housing. Use a short USB-A to Micro-USB cable for the tester. [Mounting and power checks](docs/assembly.md#optional-battery-saddle)
+
 ## Print files
 
 The two-plate project prints both housing halves together. The second plate holds the auger, adapter and bushing. Use PETG for the housing, auger, adapter and support body. The bushing uses PLA Basic, and the support contact layers use Bambu Support for PLA/PETG.

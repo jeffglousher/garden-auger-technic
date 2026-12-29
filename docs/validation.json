@@ -1,4 +1,21 @@
 {
+  "battery_saddle_trial": {
+    "pack": "Anker Nano A1638",
+    "published_envelope_mm": [81, 50, 36],
+    "guide_opening_mm": [83, 52],
+    "lower_stl_center_xy_mm": [92, 50],
+    "attachment_patch_grid_mm": 0.25,
+    "attachment_patch_samples": 30371,
+    "samples_off_flat_face": 0,
+    "mesh": { "triangles": 156, "closed_components": 1, "flat_base_mm2": 4976 },
+    "native_slice": { "seconds": 1957, "petg_g": 16.49, "support": false, "warnings": false },
+    "pending": ["Physical pack and port fit", "Strap and fastener retention", "Grip and cable clearance", "Combined power and idle shutdown", "Loaded servo current and voltage"],
+    "sha256": {
+      "cad/anker-a1638-saddle.limo": "5ac2a29147645d27a88c2e2c01737c51207d6f9aa7c04f656379166fc564d3cc",
+      "print/trials/anker-a1638-saddle.3mf": "a9ea99ab230e8b998a435edb50148c1bcb6e8ee2e07a2df6aefe362c82c52bb6",
+      "print/trials/anker-a1638-saddle.stl": "e1e4f79506d631a7ce294bef3ef6b2e83f5bea31a4f5750b66ef088599a38196"
+    }
+  },
   "servo_tester_tray": {
     "board": "Yahboom YB-MFV01 single-channel PWM tester",
     "board_outline_mm": [

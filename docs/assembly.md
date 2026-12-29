@@ -48,6 +48,23 @@ Place the 50 mm dimension along the shaft on the upper housing, with the open en
 
 This open tray is for dry bench trials. Board retention, USB clearance and the loaded power supply still need a physical check. Use manual mode only. The button can also select automatic reversing.
 
+### Optional battery saddle
+
+The saddle fits the published 81 × 50 × 36 mm outline of the **Anker Nano 10K 45 W, model A1638** with a retractable cable. Check the model number before ordering. [Amazon US](https://www.amazon.com/dp/B0DGKWTQQC) · [Anker dimensions](https://www.anker.com/uk/products/a1638) · [Output ratings](https://www.anker.com/products/a1638-10k-45w-power-bank)
+
+[Print the saddle](../print/trials/anker-a1638-saddle.3mf) flat with the guides up. The X2D estimate is 32 min 37 s and 16.49 g of PETG without supports. [Editable CAD](../cad/anker-a1638-saddle.limo) · [STL](../print/trials/anker-a1638-saddle.stl)
+
+![Saddle with two pairs of strap notches and low end stops](images/anker-a1638-saddle.png)
+
+1. Thread two 12 mm wide hook-and-loop straps under the saddle through the paired edge notches. Start with straps around 250 mm long. Leave the closures on the outside.
+2. Place the saddle lengthwise on the flat underside of the lower housing, opposite the tester. Center it 6 mm toward the offset servo side from the shaft axis, 50 mm back from the front housing face. The saddle starts 5.5 mm behind that face.
+3. Use three strips of removable interlocking fastener between the saddle and housing. Put a 44 × 24 mm patch in the middle and a 40 × 10 mm patch 35 mm each way from center. The engaged fastener must stand taller than the strap backing. Check adhesion to the printed surface before loading the mount.
+4. Place the pack between the guides with the ports accessible toward the rear. Secure both straps clear of the connectors and button. With power disconnected, check retention over a bench, grip clearance, cable slack and clearance from the rotating shield. Remove the pack for charging.
+
+Use **USB-A to Micro-USB** for the Yahboom tester. Keep the retractable lead stowed. For a one-pack bench trial, the USB-C port can feed a separate switched 5 V servo branch through a properly rated USB-C sink that requests only 5 V. Follow the common-ground wiring above. Keep the two positive outputs separate.
+
+Anker lists up to 3 A at 5 V on each port individually. The available combined current, servo startup demand and behavior under load still need testing. Verify that connecting either branch leaves the other running, that the pack stays awake at neutral and that servo voltage stays within 4.8–6.0 V under load. Treat this as a dry bench prototype until the power and retention checks pass.
+
 ## Auger
 
 The auger is 240 mm overall. The short chisel pilot has a 6.8 mm wide, 2.8 mm thick contact face. Two bevels back it with a widening shoulder that merges into the core and first flight. The flight then opens to 31 mm over its 14 mm entry ramp and grows gently to 34 mm. Pitch is 24 mm. The flight edge thickens from 2.0 to 3.2 mm along the entry, with a 6.4 mm root.
