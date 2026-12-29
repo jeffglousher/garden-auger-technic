@@ -2,8 +2,6 @@
 
 The five printed parts are the upper housing, lower housing with both grips, auger with rotating shield, servo adapter and PLA bushing. Open `garden-auger.limo` for the complete assembly and named feature history. The purchased servo is a reference envelope, not a printable part.
 
-The interior renders below show the earlier lettering experiment. The current housing prints plain.
-
 ![Lower housing interior](images/housing-lower.png)
 
 ![Upper housing interior](images/housing-upper.png)
@@ -34,13 +32,21 @@ Install the heat-set inserts before closing the housing. Assemble the proven ser
 
 The reference [INJORA INJS035-360](https://www.injora.com/products/injora-injs035-360-35kg-waterproof-digital-servo-360-steering-winch-wheel-for-rc) turns slowly. INJORA lists 61 rpm at 6 V and a 4.8 to 6.0 V supply range. Check the marking on your servo before wiring it.
 
-A [Yahboom single-channel PWM tester](https://category.yahboom.net/products/single-servo-board) has a manual knob and a Micro-USB input. [Find the single-channel version on Amazon](https://www.amazon.com/s?k=Yahboom+single+channel+PWM+servo+tester+Micro+USB). The [eight-channel version on Amazon](https://www.amazon.com/dp/B0973CWG2N) is another bench option, but this auger only needs one channel. The single-channel board is the candidate for a compact mount. Its current capacity under digging loads still needs verification.
+A [Yahboom single-channel PWM tester](https://category.yahboom.net/products/single-servo-board) has a manual knob and a Micro-USB input. [Find the single-channel version on Amazon](https://www.amazon.com/s?k=Yahboom+single+channel+PWM+servo+tester+Micro+USB). The [eight-channel version on Amazon](https://www.amazon.com/dp/B0973CWG2N) is another bench option, but this auger only needs one channel. Only the single-channel board fits the tray. Its current capacity under digging loads still needs verification.
 
 1. With power disconnected, route the lead through the rear slot. Connect the signal wire to the tester's signal pin and the ground wire to the common ground. Check the pin markings first.
 2. For a separate servo supply, use a breakout harness. Connect servo positive directly to a switched, regulated 5 V supply and servo ground to its return. Tie that return to tester ground. Keep servo positive isolated from the tester's positive pin. Power the tester by Micro-USB and leave its battery input disconnected.
-3. Test with the auger detached. Select manual mode, start at center and adjust until the shaft stops. Turn a little each way to confirm direction, then mark neutral. Disconnect power before fitting the auger. Keep the power switch within reach and switch off immediately if the auger jams.
+3. Test with the auger detached. Set the knob to center before applying power. On the single-channel board, confirm the red manual-mode LED is on and adjust until the shaft stops. Turn a little each way to confirm direction, then mark neutral. Disconnect power before fitting the auger. Keep the power switch within reach and switch off immediately if the auger jams.
 
 A portable setup needs a battery with a regulated output and wiring rated for the servo's peak current. Confirm the stall current and regulator capacity before digging. A two-cell lithium pack wired directly to this servo exceeds its voltage rating. Test any USB power bank for shutdown at idle and voltage drop under load. [Servo power and signal basics](https://www.pololu.com/blog/16/electrical-characteristics-of-servos-and-introduction-to-the-servo-control-interface) and [Continuous rotation control](https://www.pololu.com/blog/24/continuous-rotation-servos-and-multi-turn-servos)
+
+### Optional tester tray
+
+Print the [PETG tray](../print/trials/servo-tester-tray.3mf) flat, guides up. The X2D estimate is 17 min 29 s and 6.15 g. The 35.8 mm guide spacing gives the 35 mm board 0.4 mm per side. The open rear lets the USB end overhang by about 1 mm. [Yahboom board drawing](https://cdn.shopify.com/s/files/1/0066/9686/1780/files/02_e75d932f-02ca-4843-a33e-4403006633a5_2048x2048.jpg?v=1621505397) | [Editable tray](../cad/servo-tester-tray.limo) | [STL](../print/trials/servo-tester-tray.stl)
+
+Place the 50 mm dimension along the shaft on the upper housing, with the open end toward the cable exit. On the upper STL viewed from above, the tray starts 14 mm from the minimum X edge and 20 mm from the front. Dry-fit first, keeping the four screw heads accessible. Attach the tray with removable mounting tape. Support the board on insulating foam tape under clear areas of the PCB, high enough to clear solder tails. Check that the USB plug seats fully and the knob turns freely before sticking it down.
+
+This open tray is for dry bench trials. Board retention, USB clearance and the loaded power supply still need a physical check. Use manual mode only. The button can also select automatic reversing.
 
 ## Auger
 

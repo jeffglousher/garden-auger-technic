@@ -1,4 +1,42 @@
 {
+  "servo_tester_tray": {
+    "board": "Yahboom YB-MFV01 single-channel PWM tester",
+    "board_outline_mm": [
+      49,
+      35
+    ],
+    "tray_mm": [
+      40,
+      50,
+      8
+    ],
+    "guide_spacing_mm": 35.8,
+    "upper_housing_stl_footprint_mm": {
+      "x": [
+        14,
+        54
+      ],
+      "y": [
+        20,
+        70
+      ],
+      "z": 20.6
+    },
+    "flat_face_samples": 32361,
+    "flat_face_misses": 0,
+    "native_slice": {
+      "seconds": 1049,
+      "petg_g": 6.15,
+      "support": false,
+      "warnings": false
+    },
+    "physical_fit_and_power_test_pending": true,
+    "sha256": {
+      "cad/servo-tester-tray.limo": "64e03c66f8b97410bf229220974cb157457f7fb55f91014f548d78d1d759fefa",
+      "print/trials/servo-tester-tray.3mf": "90f365a726a892e3e447d3e0753a5d0fe70da8e37d2d14ebbfeb8934da5d5efd",
+      "print/trials/servo-tester-tray.stl": "0fa32d4a44b0fe141fb859329ab42b3485b94cf0e70d97de20a294c00e9a8117"
+    }
+  },
   "housing_fit_trial": {
     "owner_feedback_2026_12_29": "Owner fully assembled the updated design. Printed lettering was difficult to use and has been removed. The plain housing and controller still need physical testing.",
     "baseline_commit": "22b069a1848a3e78908410604920a8c55294cb16",
@@ -446,7 +484,7 @@
   },
   "scope": "Native named CAD, exact nominal assembly interference, locator source dimensions/native mesh sections, manifold manufacturing meshes and both plate slices. The owner assembled the revised design. Durability and soil testing remain pending.",
   "gallery": {
-    "source": "Assembly illustrations show the earlier lettered prototype. The plate image uses the plain housing slice.",
+    "source": "Current native solid_scene meshes and named_view_solution poses, external rendering and GIF encoding",
     "native_saved_views": [
       "Complete assembly",
       "Exploded assembly",
@@ -456,10 +494,10 @@
     ],
     "print_project_sha256": "22e9e03744476fff60c72eb24ce2e5cd1f2b9d68cacf38e406f06e9c4767b9d6",
     "images": {
-      "exploded.png": "94a5c0a0eac8328e02dda57e7d1ad64f4818f78deb2409afc135724a16e9c8c9",
-      "exploding-drive.gif": "f8262dd194a9808448ac5c3af299821eaa1b74224ccd898eece2498774769625",
-      "housing-lower.png": "8139a410014e5804ce2e73805e6fbff94651bd2bd375a5388ed234b47c73d6c7",
-      "housing-upper.png": "7f45895c6a44704a4cebf36d5ac65295df1f27b1f6634151150384a926bae115",
+      "exploded.png": "18981456085f6ff106bcebe4ada87ee3f0fb85412cbd869600309e6d0131d9d1",
+      "exploding-drive.gif": "b6fb031230d7148f4a8e22b65e19761212ca5bc4dab41a906345911a5a31ea05",
+      "housing-lower.png": "10849aa605335618afcb7cf8b89fe9ee83f068636fc00de87b399e64f9167133",
+      "housing-upper.png": "53ad511dfc4e1a7891d197e25a5265f960892fd77f8888a45d26534ded66d012",
       "locator-layout.svg": "dbb8a704a9bf428597a47da527ec4400d55c29f6d21f453a703280c754adaa1b",
       "print-plates.png": "7d9d997f756091de39292ca2db9b9d065907cda8a4a4139788f425bc46c4eb54",
       "turntable.gif": "fe87b29ebb1c84be7ed605d42a745d123539dfaf5771dd7ccd58b32de2393ce6",

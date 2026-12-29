@@ -14,7 +14,7 @@ A printable garden auger driven by a continuous-rotation servo. The two-piece ho
 
 ## How to run it
 
-The servo needs a speed controller and power. A small manual servo tester gives you a knob for forward, stop and reverse. Start with the [wiring and power guide](docs/assembly.md#servo-control-and-power) before connecting a battery.
+A manual PWM servo tester gives you a knob for forward, stop and reverse. The optional [tester tray](print/trials/servo-tester-tray.3mf) holds a Yahboom single-channel tester on the upper housing. Start with the [wiring and power guide](docs/assembly.md#servo-control-and-power) before connecting a battery.
 
 ## Print files
 
